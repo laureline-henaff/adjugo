@@ -1,86 +1,95 @@
+<!-- Filtres de recherche -->
 <form xmlns:th="http://www.thymeleaf.org"
-	th:fragment="enchere-detail(action)"
-	th:action="@{${action}}" method="get">
-	<br>
-	<h1 style="text-align: center;" th:text="#{listeEncheres.h1}"></h1>
-	<br> <br> <label id="filtres" th:text="#{filter.label}"></label><input
-		type="text" placeholder="Rechercher" name="nom_Article" value="" th:value="${nom_Article}"></input> <label
-		class="labelFiltresEncheres" for="dropbox" th:text="#{category.label}"></label><select
-		id="dropbox" name="dropbox" th:value="${dropbox}" >
-	<option th:selected="${dropbox == 0}" value="0" th:text="#{selectCategory.label}"></option>
-		<option th:each="item : ${CategorieSession}"
-			th:value="${item.noCategorie}" th:selected="${dropbox == item.noCategorie}" th:text="${item.libelle}"></option>
-	</select>
-	<button id="searchButton" type="submit" th:text="#{searchButton.label}"></button>
-	<br>
-	<br>
-	<div class="radioAndCheckbox"
-		th:if="${#authorization.expression('isAuthenticated()')}">
-		<div>
-			<input type="radio" id="radioButton" name="radioButton" value="1" th:selected="${radioButton == 1}" th:checked="${radioButton == 1}" />
-			<label class="labelFiltresEncheres" for="radioButton" th:text="#{purchases.label}"></label><br>
-			<span class="filtresEncheres"><input type="checkbox"
-				id="encheresOuvertes" name="encheresOuvertes" th:checked="${encheresOuvertes}"
-				value="true" th:selected="${encheresOuvertes}" ><label class="labelFiltresEncheres"
-				for="encheresOuvertes" th:text="#{openedBids.label}"></label></span><br />
-			<span class="filtresEncheres"><input type="checkbox"
-				id="mesEncheresEnCours" name="mesEncheresEnCours" th:selected="${mesEncheresEnCours}" th:checked="${mesEncheresEnCours}"
-				value="true"><label
-				class="labelFiltresEncheres" for="mesEncheresEnCours"
-				th:text="#{myOnGoingBids.label}"></label> </span><br />
-			<span class="filtresEncheres"><input type="checkbox"
-				id="mesEncheresRemportees" name="mesEncheresRemportees"  th:checked="${mesEncheresRemportees}"
-				value="true"  th:selected="${mesEncheresRemportees}"><label
-				class="labelFiltresEncheres" for="mesEncheresRemportees" 
-				th:text="#{myWonBids.label}"></label> </span><br />
+	th:fragment="enchere-detail(action)" id="filtresForm"
+	th:action="@{${action}}" method="get" class="card filters">
+	<div class="filters-search">
+		<div class="field">
+			<label for="nom_Article" th:text="#{filter.label}"></label>
+			<input type="text" id="nom_Article" name="nom_Article" th:placeholder="#{searchButton.label}"
+				th:value="${nom_Article}">
 		</div>
-		<div class="radioButtonMesVentes">
-			<input type="radio" id="radioButton" name="radioButton" value="2" th:selected="${radioButton == 2}" th:checked="${radioButton == 2}"/>
-			<label class="labelFiltresEncheres" for="radioButton" th:text="#{mesVentes.label}">
-			</label> <br> <span class="filtresEncheres"><input
-				type="checkbox" id="mesVentesEnCours" name="mesVentesEnCours"  th:selected="${mesVentesEnCours}"  th:checked="${mesVentesEnCours}"
-				value="true"><label class="labelFiltresEncheres"
-				for="mesVentesEnCours"  th:text="#{myOnGoingSales.label}"></label> </span> <br />
-			<span class="filtresEncheres"><input type="checkbox"
-				id="ventesNonCommencees" name="ventesNonCommencees" th:selected="${ventesNonCommencees}"  th:checked="${ventesNonCommencees}"
-				value="true"><label
-				class="labelFiltresEncheres" for="ventesNonCommencees" th:text="#{notStartedSales.label}" >
-			</label> </span><br />
-			<span class="filtresEncheres"><input type="checkbox" th:checked="${ventesTerminees}"
-				id="ventesTerminees" name="ventesTerminees" value="true" th:selected="${ventesTerminees}"><label
-				class="labelFiltresEncheres" for="ventesTerminees" th:text="#{finishedSales.label}">
-			</label> </span><br />
+		<div class="field">
+			<label for="dropbox" th:text="#{category.label}"></label>
+			<select id="dropbox" name="dropbox">
+				<option th:selected="${dropbox == 0}" value="0" th:text="#{selectCategory.label}"></option>
+				<option th:each="item : ${CategorieSession}" th:value="${item.noCategorie}"
+					th:selected="${dropbox == item.noCategorie}" th:text="${item.libelle}"></option>
+			</select>
 		</div>
+		<button id="searchButton" type="submit" th:text="#{searchButton.label}"></button>
 	</div>
 
-	<button id="prevBtn" data-th-text="#{previousButton.label}" onclick="decrementPageNumber()"></button>
-	<input id="pageNumber" name="pageNumber" type="number" value="1" th:value="${pageNumber}">
-	<button id="nextBtn" data-th-text="#{nextButton.label}" onclick="incrementPageNumber()"></button>
+	<div class="filters-modes" th:if="${#authorization.expression('isAuthenticated()')}">
+		<div class="filter-group">
+			<label class="check" for="radioAchats">
+				<input type="radio" id="radioAchats" name="radioButton" value="1" th:checked="${radioButton == 1}" />
+				<span th:text="#{purchases.label}"></span>
+			</label>
+			<div class="sub">
+				<label class="check" for="encheresOuvertes">
+					<input type="checkbox" id="encheresOuvertes" name="encheresOuvertes" value="true" th:checked="${encheresOuvertes}">
+					<span th:text="#{openedBids.label}"></span>
+				</label>
+				<label class="check" for="mesEncheresEnCours">
+					<input type="checkbox" id="mesEncheresEnCours" name="mesEncheresEnCours" value="true" th:checked="${mesEncheresEnCours}">
+					<span th:text="#{myOnGoingBids.label}"></span>
+				</label>
+				<label class="check" for="mesEncheresRemportees">
+					<input type="checkbox" id="mesEncheresRemportees" name="mesEncheresRemportees" value="true" th:checked="${mesEncheresRemportees}">
+					<span th:text="#{myWonBids.label}"></span>
+				</label>
+			</div>
+		</div>
+		<div class="filter-group">
+			<label class="check" for="radioVentes">
+				<input type="radio" id="radioVentes" name="radioButton" value="2" th:checked="${radioButton == 2}" />
+				<span th:text="#{mesVentes.label}"></span>
+			</label>
+			<div class="sub">
+				<label class="check" for="mesVentesEnCours">
+					<input type="checkbox" id="mesVentesEnCours" name="mesVentesEnCours" value="true" th:checked="${mesVentesEnCours}">
+					<span th:text="#{myOnGoingSales.label}"></span>
+				</label>
+				<label class="check" for="ventesNonCommencees">
+					<input type="checkbox" id="ventesNonCommencees" name="ventesNonCommencees" value="true" th:checked="${ventesNonCommencees}">
+					<span th:text="#{notStartedSales.label}"></span>
+				</label>
+				<label class="check" for="ventesTerminees">
+					<input type="checkbox" id="ventesTerminees" name="ventesTerminees" value="true" th:checked="${ventesTerminees}">
+					<span th:text="#{finishedSales.label}"></span>
+				</label>
+			</div>
+		</div>
+	</div>
+</form>
 
-	<script type="text/javascript">
-		function incrementPageNumber() {
-			var pageNumberElement = document.getElementById("pageNumber");
-			var pageNumber = parseInt(pageNumberElement.value);
-			pageNumber++;
-			pageNumberElement.value = pageNumber;
-		}
-		function decrementPageNumber() {
-			var pageNumberElement = document.getElementById("pageNumber");
-			var pageNumber = parseInt(pageNumberElement.value);
-			if (pageNumber > 0) {
-				pageNumber--;
-				pageNumberElement.value = pageNumber;
-			}
-		}
-	</script>
+<!-- Pagination : les champs sont rattachés au formulaire de filtres via l'attribut form -->
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="pagination" class="pagination">
+	<button id="prevBtn" type="submit" form="filtresForm" class="btn-secondary"
+		data-th-text="'‹ ' + #{previousButton.label}" onclick="decrementPageNumber()"></button>
+	<input id="pageNumber" name="pageNumber" type="number" min="1" form="filtresForm" value="1" th:value="${pageNumber}">
+	<button id="nextBtn" type="submit" form="filtresForm" class="btn-secondary"
+		data-th-text="#{nextButton.label} + ' ›'" onclick="incrementPageNumber()"></button>
 
 	<label for="pageSize" data-th-text="#{pageSizeButton.label}"></label>
-	<select id="pageSize" data-th-value="${pageSize}" name="pageSize">
+	<select id="pageSize" name="pageSize" form="filtresForm" onchange="this.form.submit()">
 		<option value="5" th:selected="${pageSize == 5}">5</option>
 		<option value="10" th:selected="${pageSize == 10}">10</option>
 		<option value="20" th:selected="${pageSize == 20}">20</option>
 		<option value="50" th:selected="${pageSize == 50}">50</option>
 	</select>
-	<br>
-	<br>
-</form>
+
+	<script type="text/javascript">
+		function incrementPageNumber() {
+			var pageNumberElement = document.getElementById("pageNumber");
+			pageNumberElement.value = (parseInt(pageNumberElement.value) || 1) + 1;
+		}
+		function decrementPageNumber() {
+			var pageNumberElement = document.getElementById("pageNumber");
+			var pageNumber = parseInt(pageNumberElement.value) || 1;
+			if (pageNumber > 1) {
+				pageNumberElement.value = pageNumber - 1;
+			}
+		}
+	</script>
+</div>

@@ -1,63 +1,49 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml"
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
 	  data-th-replace="~{fragments/layouts/layout :: layout(
-				 	title=~{:: title}, 
-				 	contenuPage=~{:: .center-main}, 
-				 	ressources=~{:: #ressources-css})}">
+				 	title=~{:: title},
+				 	contenuPage=~{:: main},
+				 	ressources=~{})}">
 <head>
 <meta charset="UTF-8">
-<title data-th-text="user"></title>
-<data-th-block id="ressources-css">
-	<link rel="stylesheet" data-th-href="@{/css/general.css}">
-	<link rel="stylesheet" data-th-href="@{/css/form.css}">
-	<link rel="stylesheet" data-th-href="@{/css/user.css}">
-</data-th-block>
+<title data-th-text="#{img.title.profil}"></title>
 </head>
 <body>
-	<main class="center-main page-user page-user-detail">
-		<div class="content" data-th-object="${user}">
-			<h1 th:text="#{img.title.profil}">  </h1>
-			<div class="mofication" th:if="${#authorization.expression('isAuthenticated()')}"
-				 sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-				<a data-th-href="@{'/users/modify?id=' + *{noUtilisateur}}" class="button" th:text="#{modify.label}"></a>
-			</div>
-			<div class="informations">
-				<div class="left">
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{pseudo.label} + *{pseudo}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div> <span data-th-text="#{nom.label} + *{nom}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{prenom.label} + *{prenom}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{mail.label} + *{email}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{telephone.label} + *{telephone}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{street.label} + *{rue}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{postCode.label} + *{codePostal}"></span>
-					</div>
-					<div class="line">
-						<div class="line-name"> </div><span data-th-text="#{city.label} + *{ville}"></span>
-					</div>
+	<main class="page page-narrow">
+		<div class="card" data-th-object="${user}">
+			<div class="profile-head">
+				<div class="avatar"><img data-th-src="@{/images/user.png}" alt=""></div>
+				<div>
+					<h1 data-th-text="*{pseudo}"></h1>
+					<p class="subtitle" data-th-text="*{prenom} + ' ' + *{nom}"></p>
 				</div>
-				<div class="right">
-					<form method="post" action="\users\buycredits" th:if="${#authorization.expression('isAuthenticated()')}">
-						<input type="hidden" name="id" data-th-value="*{noUtilisateur}">
-						<label data-th-text="#{NbBuy.label}"></label>
-						<input type="number" name="NumberPoint">
-						<button class="button" type="submit">+</button>
-					</form>
+				<div class="actions" th:if="${#authorization.expression('isAuthenticated()')}"
+					 sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
+					<a data-th-href="@{'/users/modify?id=' + *{noUtilisateur}}" class="btn btn-secondary" th:text="#{modify.label}"></a>
 				</div>
 			</div>
+			<dl class="info-list">
+				<div class="row"><dt data-th-text="#{pseudo.label}"></dt><dd data-th-text="*{pseudo}"></dd></div>
+				<div class="row"><dt data-th-text="#{nom.label}"></dt><dd data-th-text="*{nom}"></dd></div>
+				<div class="row"><dt data-th-text="#{prenom.label}"></dt><dd data-th-text="*{prenom}"></dd></div>
+				<div class="row"><dt data-th-text="#{mail.label}"></dt><dd data-th-text="*{email}"></dd></div>
+				<div class="row"><dt data-th-text="#{telephone.label}"></dt><dd data-th-text="*{telephone}"></dd></div>
+				<div class="row"><dt data-th-text="#{street.label}"></dt><dd data-th-text="*{rue}"></dd></div>
+				<div class="row"><dt data-th-text="#{postCode.label}"></dt><dd data-th-text="*{codePostal}"></dd></div>
+				<div class="row"><dt data-th-text="#{city.label}"></dt><dd data-th-text="*{ville}"></dd></div>
+				<div class="row"><dt data-th-text="#{credit.label}"></dt>
+					<dd><span class="price" style="font-size: 1rem;"><span data-th-text="*{credit}"></span><small>points</small></span></dd></div>
+			</dl>
 		</div>
+		<form class="card credits-form" method="post" action="/users/buycredits" th:if="${#authorization.expression('isAuthenticated()')}"
+			data-th-object="${user}">
+			<input type="hidden" name="id" data-th-value="*{noUtilisateur}">
+			<div class="field">
+				<label for="NumberPoint" data-th-text="#{NbBuy.label}"></label>
+				<input type="number" min="1" id="NumberPoint" name="NumberPoint">
+			</div>
+			<button type="submit" data-th-text="'+ ' + #{buy.label}"></button>
+		</form>
 	</main>
 </body>
 </html>

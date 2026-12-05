@@ -1,4 +1,4 @@
-spring.application.name=encheres
+spring.application.name=adjugo
 
 server.servlet.session.timeout=300
 #Internationalization = i18n
@@ -6,7 +6,7 @@ server.servlet.session.timeout=300
 spring.messages.encoding=UTF-8
 
 #Connexion ? la base de donn?es
-spring.datasource.url=jdbc:sqlserver://DSK_LAG_001;databasename=ENI_ENCHERES;integratedSecurity=false;encrypt=false;trustServerCertificate=false
+spring.datasource.url=jdbc:sqlserver://DSK_LAG_001;databasename=adjugo;integratedSecurity=false;encrypt=false;trustServerCertificate=false
 spring.datasource.username=sa
 spring.datasource.password=CHANGE_ME
 

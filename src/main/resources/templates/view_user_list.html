@@ -1,78 +1,61 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-	  data-th-replace="~{fragments/layout::layout(contenuPage=~{:: .center-main}, title=~{:: title},ressources=~{:: link})}">
-<title th:text="#{usersList}"></title>
-<link rel="stylesheet" data-th-href="@{/css/demo-form.css}">
-<main class="center-main">
-	<div class="center-avis">
-		<h1 th:text="#{users}"></h1>
-		<BR>
-		<BR>
-		<form method="post" action="/users/deleteMultiUsers">
+	  data-th-replace="~{fragments/layouts/layout :: layout(
+				 	title=~{:: title},
+				 	contenuPage=~{:: main},
+				 	ressources=~{})}">
+<head>
+	<title th:text="#{usersList}"></title>
+</head>
+<body>
+<main class="page">
+	<form method="post" action="/users/deleteMultiUsers"
+		th:with="isAdmin=${#authorization.expression('isAuthenticated()') and #authorization.expression('hasAnyRole(''ADMIN'',''SUPER_ADMIN'')')},
+		         isSuperAdmin=${#authorization.expression('isAuthenticated()') and #authorization.expression('hasRole(''SUPER_ADMIN'')')}">
+		<div class="page-header">
+			<h1 th:text="#{users}"></h1>
+			<button type="submit" class="btn-ghost-danger" th:if="${isAdmin}" th:text="#{delete.label}"></button>
+		</div>
+		<div class="table-wrap">
 			<table>
 				<thead>
 				<tr>
-					<th  data-th-if="${#authorization.expression('isAuthenticated()')} and ${#authorization.expression('hasAnyRole(''ADMIN'',''SUPER_ADMIN'')')} "></th>
-					<th class="enteteColonne" th:text="#{user}"></th>
-					<th class="enteteColonne" th:text="#{action}"></th>
+					<th class="cell-check" th:if="${isAdmin}"></th>
+					<th th:text="#{user}"></th>
+					<th th:text="${#strings.trim(#strings.replace(#messages.msg('pseudo.label'), ':', ''))}"></th>
+					<th></th>
+					<th th:text="#{action}"></th>
 				</tr>
 				</thead>
 				<tbody>
-				<tr data-th-if="${users != null}" data-th-each="item : ${users}">
-					<td  data-th-if="${#authorization.expression('isAuthenticated()')} and ${#authorization.expression('hasAnyRole(''ADMIN'',''SUPER_ADMIN'')')} ">
-						<input type="checkbox" name="supprimeMultiUtilisateur" data-th-value="${item.noUtilisateur}" >
+				<tr data-th-if="${users != null}" data-th-each="item : ${users}"
+					th:with="canManage=${item.isAdministrateur() == 0 or isSuperAdmin}">
+					<td class="cell-check" th:if="${isAdmin}">
+						<input type="checkbox" name="supprimeMultiUtilisateur" data-th-value="${item.noUtilisateur}">
 					</td>
-					<td data-th-text="${item.getPrenom()} + ' ' + ${item.getNom()}"></td>
+					<td><strong data-th-text="${item.getPrenom()} + ' ' + ${item.getNom()}"></strong><br>
+						<small class="subtitle" data-th-text="${item.email}"></small></td>
+					<td data-th-text="${item.pseudo}"></td>
 					<td>
-						<a th:text="#{detail.label}" data-th-href="@{/users/detail(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')}" data-sec-authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
-						<a th:text="#{modify.label}" data-th-href="@{/users/modify(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')} and ( not ${item.isAdministrateur()} or ${#authorization.expression('hasRole(''SUPER_ADMIN'')')} )" data-sec-authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
-						<a th:text="#{delete.label}" data-th-href="@{/users/delete(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')}  and ( not ${item.isAdministrateur()} or ${#authorization.expression('hasRole(''SUPER_ADMIN'')')} )" data-sec-authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
-						<a th:text="#{deactivate.label}" data-th-href="@{/users/deactivation(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')} and ${item.isActive()}  and ( not ${item.isAdministrateur()} or ${#authorization.expression('hasRole(''SUPER_ADMIN'')')} )" data-sec-authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
-						<a th:text="#{activate.label}" data-th-href="@{/users/activation(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')} and not ${item.isActive()} and ( not ${item.isAdministrateur()} or ${#authorization.expression('hasRole(''SUPER_ADMIN'')')} )" data-sec-authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
-						<a th:text="#{administrator.label}" data-th-href="@{/users/administrateur(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')} and not ${item.isAdministrateur()}" data-sec-authorize="hasRole('SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
-						<a th:text="#{user}" data-th-href="@{/users/administrateur(id=${item.getNoUtilisateur()})}" data-th-if="${#authorization.expression('isAuthenticated()')} and ${item.isAdministrateur()}" data-sec-authorize="hasRole('SUPER_ADMIN')">
-							<span></span>
-							<span></span>
-							<span></span>
-							<span></span>
-							</a>
+						<span class="badge" th:if="${item.isAdministrateur() != 0}" th:text="#{administrator.label}"></span>
+						<span class="badge badge-success" th:if="${item.isActive()}" th:text="#{active.label}"></span>
+						<span class="badge badge-muted" th:unless="${item.isActive()}" th:text="#{inactive.label}"></span>
 					</td>
+					<td class="cell-actions" th:if="${isAdmin}">
+						<a class="btn btn-sm btn-secondary" th:text="#{detail.label}" data-th-href="@{/users/detail(id=${item.getNoUtilisateur()})}"></a>
+						<a class="btn btn-sm btn-secondary" th:if="${canManage}" th:text="#{modify.label}" data-th-href="@{/users/modify(id=${item.getNoUtilisateur()})}"></a>
+						<a class="btn btn-sm btn-secondary" th:if="${canManage and item.isActive()}" th:text="#{deactivate.label}" data-th-href="@{/users/deactivation(id=${item.getNoUtilisateur()})}"></a>
+						<a class="btn btn-sm btn-secondary" th:if="${canManage and not item.isActive()}" th:text="#{activate.label}" data-th-href="@{/users/activation(id=${item.getNoUtilisateur()})}"></a>
+						<a class="btn btn-sm btn-secondary" th:if="${isSuperAdmin and item.isAdministrateur() == 0}" th:text="#{administrator.label}" data-th-href="@{/users/administrateur(id=${item.getNoUtilisateur()})}"></a>
+						<a class="btn btn-sm btn-secondary" th:if="${isSuperAdmin and item.isAdministrateur() != 0}" th:text="#{user}" data-th-href="@{/users/administrateur(id=${item.getNoUtilisateur()})}"></a>
+						<a class="btn btn-sm btn-ghost-danger" th:if="${canManage}" th:text="#{delete.label}" data-th-href="@{/users/delete(id=${item.getNoUtilisateur()})}"></a>
+					</td>
+					<td th:unless="${isAdmin}"></td>
 				</tr>
 				</tbody>
 			</table>
-			<input type="submit" th:text="#{DeleteProfil.label}"  data-th-if="${#authorization.expression('isAuthenticated()')} and ${#authorization.expression('hasAnyRole(''ADMIN'',''SUPER_ADMIN'')')} ">
-		</form>
-		<BR>
-	</div>
+		</div>
+	</form>
 </main>
+</body>
 </html>

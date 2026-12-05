@@ -1,122 +1,86 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
 	  data-th-replace="~{fragments/layouts/layout :: layout(
-				 	title=~{:: title}, 
-				 	contenuPage=~{:: .center-main}, 
-				 	ressources=~{:: #ressources-css})}">
+				 	title=~{:: title},
+				 	contenuPage=~{:: main},
+				 	ressources=~{})}">
 <head>
 <meta charset="UTF-8">
-<title data-th-text="user"></title>
-<data-th-block id="ressources-css">
-	<link rel="stylesheet" data-th-href="@{/css/general.css}">
-	<link rel="stylesheet" data-th-href="@{/css/form.css}">
-	<link rel="stylesheet" data-th-href="@{/css/user.css}">
-</data-th-block>
+<title data-th-text="#{profile.h1}"></title>
 </head>
 <body>
-	<main class="center-main page-user">
-		<div class="content">
+	<main class="page page-narrow">
+		<div class="page-header">
 			<h1 th:text="#{profile.h1}"></h1>
-			<form data-th-action="@{${postValue}}" data-th-object="${user}" method="post">
-				<p class="cards" data-th-each="err : ${#fields.errors('global')}" data-th-text="#{${err}}"/>
-				<div class="content-form">
-					<div class="left colone">
-						<div class="input">
-							<ul class="flex-outer">
-								<li style="display: none;">
-									<input type="hidden" data-th-field="*{noUtilisateur}" />
-								</li>
-								<p data-th-errors="*{pseudo}" class="text-danger" data-th-if="${#fields.hasErrors('pseudo')}"></p>
-								<li>
-									<input class="input" type="text" id="pseudo" data-th-field="*{pseudo}" />
-									<label class="label" for="pseudo" th:text="#{pseudo.label}"></label>
-								</li>
-								<p data-th-errors="*{prenom}" class="text-danger" data-th-if="${#fields.hasErrors('prenom')}"></p>
-								<li>
-									<input class="input" type="text" id="prenom" data-th-field="*{prenom}" />
-									<label class="label" for="prenom" th:text="#{prenom.label}"></label>
-								</li>
-								<p data-th-errors="*{telephone}" class="text-danger" data-th-if="${#fields.hasErrors('telephone')}"></p>
-								<li>
-									<input class="input" type="number" id="telephone" data-th-field="*{telephone}" />
-									<label class="label" for="telephone" th:text="#{telephone.label}"> </label>
-								</li>
-								<p data-th-errors="*{codePostal}" class="text-danger" data-th-if="${#fields.hasErrors('codePostal')}"></p>
-								<li>
-									<input class="input" type="text" id="codePoste" data-th-field="*{codePostal}" />
-									<label class="label" for="codePoste" th:text="#{postCode.label}"></label>
-								</li>
-								<p data-th-errors="*{motdepasse}" class="text-danger" data-th-if="${#fields.hasErrors('motdepasse')}"></p>
-								<li>
-									<input class="input" data-th-if="${postValue} == '/users/modify'" type="password" id="mypassword" data-th-field="*{motdepasse}" />
-									<label class="label" data-th-if="${postValue} == '/users/modify'" for="mypassword" th:text="#{currentPassword.label}"></label>
-								</li>
-								<p data-th-errors="*{motdepasse}" class="text-danger" data-th-if="${#fields.hasErrors('motdepasse')}"></p>
-								<li>
-									<input class="input" type="password" id="password" data-th-field="*{motdepasse}" />
-									<label class="label" for="password" th:text="#{password.label}"></label>
-								</li>
-								<li>
-									<label class="label" data-th-text="'Crédit    ' + *{credit}"></label>
-								</li>
-							</ul>
-						</div>
-					</div>
-					<div class="right colone">
-						<div class="input">
-							<ul class="flex-outer">
-								<p data-th-errors="*{nom}" class="text-danger" data-th-if="${#fields.hasErrors('nom')}"></p>
-								<li>
-									<input class="input" type="text" id="nom" data-th-field="*{nom}" />
-									<label class="label" for="nom" th:text="#{nom.label}"></label>
-								</li>
-								<p data-th-errors="*{email}" class="text-danger" data-th-if="${#fields.hasErrors('email')}"></p>
-								<li>
-									<input class="input" type="email" id="email" data-th-field="*{email}" />
-									<label class="label" for="email" th:text="#{mail.label}"> </label>
-								</li>
-								<p data-th-errors="*{rue}" class="text-danger" data-th-if="${#fields.hasErrors('rue')}"></p>
-								<li>
-									<input class="input" type="text" id="adresse" data-th-field="*{rue}" />
-									<label class="label" for="adresse" th:text="#{street.label}"></label>
-								</li>
-								<p data-th-errors="*{ville}" class="text-danger" data-th-if="${#fields.hasErrors('ville')}"></p>
-								<li>
-									<input class="input" type="text" id="ville" data-th-field="*{ville}" />
-									<label class="label" for="ville" th:text="#{city.label}"></label>
-								</li>
-								<p data-th-errors="*{codePostal}" class="text-danger" data-th-if="${#fields.hasErrors('codePostal')}"></p>
-								<li>
-									<input class="input" data-th-if="${postValue} == '/users/modify'" style="opacity:0;" disabled type="text" id="input-vide" />
-								</li>
-								<p data-th-errors="*{motdepasse}" class="text-danger" data-th-if="${#fields.hasErrors('motdepasse')}"></p>
-								<li>
-									<input class="input" type="password" id="confirmPassword" data-th-field="*{motdepasse}" />
-									<label class="label" for="confirmPassword" th:text="#{passwordconfirmation.label}"></label>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				<div class="submit">
-					<ul class="flex-outer">
-						<li>
-							<button type="submit" th:text="#{createButton.label}"></button>
-						</li>
-						<li>
-							<button>
-								<a href="/users/detail" th:text="#{cancelButton.label}"></a>
-							</button>
-						</li>
-						<li data-th-if="${not IsCreate}">
-							<button>
-								<a data-th-href="@{'/users/delete?id=' + ${user.noUtilisateur}}" th:text="#{DeleteProfil.label}"></a>
-							</button>
-						</li>
-					</ul>
-				</div>
-			</form>
+			<span class="badge" data-th-if="${not IsCreate}" data-th-text="#{credit.label} + ' ' + ${user.credit}"></span>
 		</div>
+		<!-- NB : les trois champs mot de passe partagent le nom "motdepasse" ;
+		     le contrôleur s'appuie sur leur ordre (actuel, nouveau, confirmation). -->
+		<form class="card" data-th-action="@{${postValue}}" data-th-object="${user}" method="post">
+			<p class="cards" data-th-each="err : ${#fields.errors('global')}" data-th-text="#{${err}}"></p>
+			<input type="hidden" data-th-field="*{noUtilisateur}" />
+			<div class="form-grid">
+				<div class="field">
+					<label for="pseudo" th:text="#{pseudo.label}"></label>
+					<input type="text" id="pseudo" data-th-field="*{pseudo}" />
+					<p data-th-errors="*{pseudo}" class="text-danger" data-th-if="${#fields.hasErrors('pseudo')}"></p>
+				</div>
+				<div class="field">
+					<label for="email" th:text="#{mail.label}"></label>
+					<input type="email" id="email" data-th-field="*{email}" />
+					<p data-th-errors="*{email}" class="text-danger" data-th-if="${#fields.hasErrors('email')}"></p>
+				</div>
+				<div class="field">
+					<label for="prenom" th:text="#{prenom.label}"></label>
+					<input type="text" id="prenom" data-th-field="*{prenom}" />
+					<p data-th-errors="*{prenom}" class="text-danger" data-th-if="${#fields.hasErrors('prenom')}"></p>
+				</div>
+				<div class="field">
+					<label for="nom" th:text="#{nom.label}"></label>
+					<input type="text" id="nom" data-th-field="*{nom}" />
+					<p data-th-errors="*{nom}" class="text-danger" data-th-if="${#fields.hasErrors('nom')}"></p>
+				</div>
+				<div class="field">
+					<label for="telephone" th:text="#{telephone.label}"></label>
+					<input type="number" id="telephone" data-th-field="*{telephone}" />
+					<p data-th-errors="*{telephone}" class="text-danger" data-th-if="${#fields.hasErrors('telephone')}"></p>
+				</div>
+				<div class="field">
+					<label for="adresse" th:text="#{street.label}"></label>
+					<input type="text" id="adresse" data-th-field="*{rue}" />
+					<p data-th-errors="*{rue}" class="text-danger" data-th-if="${#fields.hasErrors('rue')}"></p>
+				</div>
+				<div class="field">
+					<label for="codePoste" th:text="#{postCode.label}"></label>
+					<input type="text" id="codePoste" data-th-field="*{codePostal}" />
+					<p data-th-errors="*{codePostal}" class="text-danger" data-th-if="${#fields.hasErrors('codePostal')}"></p>
+				</div>
+				<div class="field">
+					<label for="ville" th:text="#{city.label}"></label>
+					<input type="text" id="ville" data-th-field="*{ville}" />
+					<p data-th-errors="*{ville}" class="text-danger" data-th-if="${#fields.hasErrors('ville')}"></p>
+				</div>
+				<p class="full text-danger" data-th-errors="*{motdepasse}" data-th-if="${#fields.hasErrors('motdepasse')}"></p>
+				<div class="field full" data-th-if="${postValue} == '/users/modify'">
+					<label for="mypassword" th:text="#{currentPassword.label}"></label>
+					<input type="password" id="mypassword" data-th-field="*{motdepasse}" />
+				</div>
+				<div class="field">
+					<label for="password" th:text="#{password.label}"></label>
+					<input type="password" id="password" data-th-field="*{motdepasse}" />
+				</div>
+				<div class="field">
+					<label for="confirmPassword" th:text="#{passwordconfirmation.label}"></label>
+					<input type="password" id="confirmPassword" data-th-field="*{motdepasse}" />
+				</div>
+			</div>
+			<div class="form-footer">
+				<a class="btn btn-ghost-danger" style="margin-right: auto;" data-th-if="${not IsCreate}"
+					data-th-href="@{'/users/delete?id=' + ${user.noUtilisateur}}" th:text="#{DeleteProfil.label}"></a>
+				<a class="btn btn-secondary" th:href="${IsCreate} ? @{/login} : @{/users/detail(id=0)}" th:text="#{cancelButton.label}"></a>
+				<button type="submit" th:text="${IsCreate} ? #{createButton.label} : #{save.label}"></button>
+			</div>
+		</form>
 	</main>
 </body>
 </html>

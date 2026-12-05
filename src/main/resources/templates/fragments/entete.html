@@ -1,48 +1,41 @@
-<!-- Navbar -->
+<!-- En-tête -->
 <header xmlns:th="http://www.thymeleaf.org" th:fragment="entete"
-		xmlns:sec="http://www.thymeleaf.org/extras/spring-security" style="display:flex;">
-	<div class="logo">
-		<div id="userDeconnecte"
-			th:if="${not #authorization.expression('isAuthenticated()')}">
-			<a href="/"><img th:title="#{entete.title}"
-				th:src="@{/images/encheres.png}" id="logoEncheres" /></a>
-		</div>
-		<div id="userConnecte"
-			th:if="${#authorization.expression('isAuthenticated()')}">
-			<a href="/bid"><img th:title="#{entete.title}"
-				th:src="@{/images/encheres.png}" id="logoEncheres" /></a>
-		</div>
+		xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="site-header">
+	<a class="brand" th:href="${#authorization.expression('isAuthenticated()') ? '/bid' : '/'}"
+		th:title="#{entete.title}">
+		<img th:src="@{/images/encheres.png}" alt="" id="logoEncheres" />
+		<span th:text="#{nom-application}">Enchères</span>
+	</a>
+	<div class="flags">
+		<a href="/?language=fr" th:title="#{img.title.flag.fr}"><img alt="Français" id="frFlag"
+			th:src="@{/images/france.png}"></a>
+		<a href="/?language=en" th:title="#{img.title.flag.en}"><img alt="English" id="enFlag"
+			th:src="@{/images/english.png}"></a>
 	</div>
-	<div class="flag">
-		<a href="/?language=fr"><img alt="Français" id="frFlag"
-			th:title="#{img.title.flag.fr}" src="/images/france.png"></a> <a
-			href="/?language=en"><img alt="Anglais" id="enFlag"
-			th:title="#{img.title.flag.en}" src="/images/english.png"></a>
-	</div>
-	<nav class="navigation">
+	<nav class="main-nav">
 		<ul>
-			<li><a href="/bid"><img id="bid" src="/images/encheres.png"
-					th:title="#{img.title.bid}"></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}"><a
-				href="/sale/create"><img id="vendre"
-					th:title="#{img.title.vendre}" src="/images/vendre.png"></a></li>
+			<li><a href="/bid" th:title="#{img.title.bid}"><img id="bid" th:src="@{/images/encheres.png}" alt="">
+				<span th:text="#{img.title.bid}"></span></a></li>
 			<li th:if="${#authorization.expression('isAuthenticated()')}">
-				<a href="/users/detail?id=0"><img id="profil"
-					th:title="#{img.title.profil}" src="/images/user.png"></a></li>
+				<a href="/sale/create" th:title="#{img.title.vendre}"><img id="vendre" th:src="@{/images/vendre.png}" alt="">
+				<span th:text="#{img.title.vendre}"></span></a></li>
+			<li th:if="${#authorization.expression('isAuthenticated()')}">
+				<a href="/users/detail?id=0" th:title="#{img.title.profil}"><img id="profil" th:src="@{/images/user.png}" alt="">
+				<span th:text="#{img.title.profil}"></span></a></li>
 			<li th:if="${#authorization.expression('isAuthenticated()')}"
-				sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')"><a href="/category"><img
-					id="category" th:title="#{img.title.category}"
-					src="/images/categorie.png"></a></li>
+				sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
+				<a href="/category" th:title="#{img.title.category}"><img id="category" th:src="@{/images/categorie.png}" alt="">
+				<span th:text="#{img.title.category}"></span></a></li>
 			<li th:if="${#authorization.expression('isAuthenticated()')}"
-				sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')"><a href="/users"><img
-					id="userList" th:title="#{img.title.userList}"
-					src="/images/userList.png"></a></li>
-			<li th:if="${not #authorization.expression('isAuthenticated()')}"><a
-				href="/login"><img id="login" src="/images/user.png"
-					th:title="#{img.title.bid}"></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}"><a
-				href="/logout"> <img id="logout" th:title="#{img.title.logout}"
-					src="/images/logout.png"></a></li>
+				sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
+				<a href="/users" th:title="#{img.title.userList}"><img id="userList" th:src="@{/images/userList.png}" alt="">
+				<span th:text="#{img.title.userList}"></span></a></li>
+			<li th:if="${not #authorization.expression('isAuthenticated()')}">
+				<a href="/login" th:title="#{connexion.title}"><img id="login" th:src="@{/images/user.png}" alt="">
+				<span th:text="#{connexion.title}"></span></a></li>
+			<li th:if="${#authorization.expression('isAuthenticated()')}" class="nav-logout">
+				<a href="/logout" th:title="#{img.title.logout}"><img id="logout" th:src="@{/images/logout.png}" alt="">
+				<span th:text="#{img.title.logout}"></span></a></li>
 		</ul>
 	</nav>
 </header>
