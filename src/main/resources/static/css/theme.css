@@ -565,3 +565,8 @@ th.cell-check, td.cell-check { width: 3rem; }
 
 /* Boutons alignés sur la hauteur des champs dans les formulaires en ligne */
 .bid-form > button, .bid-form > .btn, .credits-form > button, .filters-search > button { min-height: 2.6rem; }
+
+/* Champs en erreur */
+input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: var(--danger); background: #fffafa; }
+input.is-invalid:focus, select.is-invalid:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, .15); }
+.alert .error-list { margin: .35rem 0 0; padding-left: 1.2rem; }

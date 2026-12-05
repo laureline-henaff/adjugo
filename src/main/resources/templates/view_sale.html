@@ -31,7 +31,14 @@
 	</div>
 
 	<form method="post" data-th-action="${postValue}" data-th-object="${ArticleVendu}" enctype="multipart/form-data" class="card">
-		<input type="hidden" id="id" name="id" th:value="*{noArticle}">
+		<input type="hidden" id="noArticle" name="noArticle" th:value="*{noArticle}">
+		<div class="alert" data-th-if="${ErrorStringCode != null}" data-th-text="${ErrorStringCode}"></div>
+		<div class="alert" data-th-if="${#fields.hasErrors('*')}">
+			<strong th:text="#{errors-champs.verifier}"></strong>
+			<ul class="error-list" th:if="${#fields.hasGlobalErrors()}">
+				<li th:each="err : ${#fields.globalErrors()}" th:text="${err}"></li>
+			</ul>
+		</div>
 		<div class="form-grid">
 			<div class="field full" data-th-if="${isCreate}">
 				<label for="uploadCreate" th:text="#{pictureArticle.label}"></label>
@@ -39,29 +46,35 @@
 			</div>
 			<div class="field full">
 				<label for="nomArticle" th:text="#{article.label}"></label>
-				<input type="text" id="nomArticle" name="nomArticle" th:value="*{nomArticle}">
+				<input type="text" id="nomArticle" name="nomArticle" th:value="*{nomArticle}" th:classappend="${#fields.hasErrors('nomArticle')} ? 'is-invalid'">
+				<p class="text-danger" th:if="${#fields.hasErrors('nomArticle')}" th:errors="*{nomArticle}"></p>
 			</div>
 			<div class="field full">
 				<label for="description" th:text="#{description.label}"></label>
-				<input type="text" id="description" name="description" th:value="*{description}">
+				<input type="text" id="description" name="description" th:value="*{description}" th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'">
+				<p class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
 			</div>
 			<div class="field">
 				<label for="dropbox" th:text="#{category}"></label>
-				<select id="dropbox" name="dropbox" th:field="*{categorie}">
+				<select id="dropbox" name="dropbox" th:field="*{categorie}" th:errorclass="is-invalid">
 					<option th:each="item : ${CategorieSession}" th:value="${item.noCategorie}" th:text="${item.libelle}"></option>
 				</select>
+				<p class="text-danger" th:if="${#fields.hasErrors('categorie')}" th:errors="*{categorie}"></p>
 			</div>
 			<div class="field">
 				<label for="miseAPrix" th:text="#{startingBids.label}"></label>
-				<input type="number" id="miseAPrix" name="MiseAPrix" min="0" max="10000000" th:value="*{miseAPrix}">
+				<input type="number" id="miseAPrix" name="miseAPrix" min="0" max="10000000" th:value="*{miseAPrix}" th:classappend="${#fields.hasErrors('miseAPrix')} ? 'is-invalid'">
+				<p class="text-danger" th:if="${#fields.hasErrors('miseAPrix')}" th:errors="*{miseAPrix}"></p>
 			</div>
 			<div class="field">
 				<label for="dateDebutEncheres" th:text="#{startingDate.label}"></label>
-				<input type="datetime-local" id="dateDebutEncheres" name="DateDebutEncheres" th:value="*{dateDebutEncheres}">
+				<input type="datetime-local" id="dateDebutEncheres" name="dateDebutEncheres" th:value="*{dateDebutEncheres}" th:classappend="${#fields.hasErrors('dateDebutEncheres')} ? 'is-invalid'">
+				<p class="text-danger" th:if="${#fields.hasErrors('dateDebutEncheres')}" th:errors="*{dateDebutEncheres}"></p>
 			</div>
 			<div class="field">
 				<label for="dateFinEncheres" th:text="#{endDate.label}"></label>
-				<input type="datetime-local" id="dateFinEncheres" name="DateFinEncheres" th:value="*{dateFinEncheres}">
+				<input type="datetime-local" id="dateFinEncheres" name="dateFinEncheres" th:value="*{dateFinEncheres}" th:classappend="${#fields.hasErrors('dateFinEncheres')} ? 'is-invalid'">
+				<p class="text-danger" th:if="${#fields.hasErrors('dateFinEncheres')}" th:errors="*{dateFinEncheres}"></p>
 			</div>
 			<fieldset th:object="${retrait}" class="full">
 				<legend th:text="#{withdrawal.label}"></legend>

@@ -14,6 +14,10 @@ public class DateTimeConverter implements Converter<String, LocalDateTime> {
 
     @Override
     public LocalDateTime convert(String source) {
+        // Champ de date laissé vide : pas de date (la validation @NotNull signalera l'oubli)
+        if (source == null || source.isBlank()) {
+            return null;
+        }
         return LocalDateTime.parse(source, FORMATTER);
     }
 

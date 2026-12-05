@@ -90,35 +90,33 @@ public class VenteControlleur {
         Logger.log("Trace_ENI.log","VenteControlleur : getModifyEncheres ");
         CArticleVendu ArticleVendu = enchereService.AfficherArticleById(id);
         CRetrait retrait = enchereService.SearchRetraitByArticleID(id);
-        model.addAttribute("retrait",retrait);
         model.addAttribute("ArticleVendu",ArticleVendu);
-        model.addAttribute("isCreate",false);
-        model.addAttribute("postValue","/sale/modify");
-        String imageArticle = enchereService.SearchPhotoByArticleId(id);
-        model.addAttribute("imageArticle","./../" + imageArticle);
-        return "view_sale";
+        return afficherFormulaireVente(model, false, retrait);
     }
     @GetMapping("/cancel")
     public String getAnnuleArticleVendu(@RequestParam(name = "idAnnule", required = true) int id,Model model) {
         Logger.log("Trace_ENI.log","VenteControlleur : getAnnuleArticleVendu ");
         CArticleVendu ArticleVendu = enchereService.AfficherArticleById(id);
         model.addAttribute("ArticleVendu",ArticleVendu);
-        model.addAttribute("postValue","/sale/cancel");
-        return "view_sale";
+        return afficherFormulaireVente(model, false, enchereService.SearchRetraitByArticleID(id));
     }
 
     @PostMapping("/create")
     public String postArticleVenduCreate(@Validated @ModelAttribute("ArticleVendu") CArticleVendu ArticleVendu,
+                                         BindingResult bindingResult,
                                          @RequestParam("upload") MultipartFile uploadFile,
                                          @ModelAttribute("Retrait") CRetrait Retrait,
-                                     BindingResult bindingResult, HttpSession session, Model model) {
+                                         HttpSession session, Model model) {
         Logger.log("Trace_ENI.log","VenteControlleur : postArticleVenduCreate ");
         UtilisateurConnecte = (CUtilisateur) session.getAttribute("membreEnSession");
+        if (UtilisateurConnecte != null && !UtilisateurConnecte.isActive()) {
+            bindingResult.reject("validation.vente.compteInactif");
+        }
         if (bindingResult.hasErrors()) {
-            System.out.println(bindingResult.getAllErrors());
-            return "sale/create";
+            Logger.log("Trace_ERROR.log","VenteControlleur: postArticleVenduCreate - " + bindingResult.getAllErrors());
+            return afficherFormulaireVente(model, true, Retrait);
         } else {
-            if(UtilisateurConnecte.isActive()) {
+            if (!uploadFile.isEmpty()) {
                 String fileName = StringUtils.cleanPath(uploadFile.getOriginalFilename());
 
                 String relativePath = "/images/" + fileName;
@@ -135,37 +133,39 @@ public class VenteControlleur {
                 }
 
                 ArticleVendu.setPhoto(relativePath);
-                ArticleVendu.setRetrait(Retrait);
-                ArticleVendu.setVendeur(UtilisateurConnecte);
-                String result = enchereService.vendreArticle(ArticleVendu);
-                if(result != ErrorCode.NO_ERROR){
-                    model.addAttribute("ErrorStringCode",result);
-                    return "view_sale";
-                }
-                else{
-                    return "redirect:/bid";
-                }
+            }
+            ArticleVendu.setRetrait(Retrait);
+            ArticleVendu.setVendeur(UtilisateurConnecte);
+            String result = enchereService.vendreArticle(ArticleVendu);
+            if(result != ErrorCode.NO_ERROR){
+                model.addAttribute("ErrorStringCode",result);
+                return afficherFormulaireVente(model, true, Retrait);
+            }
+            else{
+                return "redirect:/bid";
             }
         }
-        return "redirect:/bid";
     }
 
     @PostMapping("/modify")
     public String postArticleVenduModify(@Validated @ModelAttribute("ArticleVendu") CArticleVendu ArticleVendu,
+                                         BindingResult bindingResult,
                                          @ModelAttribute("Retrait") CRetrait Retrait,
-                                     BindingResult bindingResult, HttpSession session, Model model) {
+                                         HttpSession session, Model model) {
         Logger.log("Trace_ENI.log","VenteControlleur : postEncheresModify ");
         UtilisateurConnecte = (CUtilisateur) session.getAttribute("membreEnSession");
+        // La photo n'est pas envoyée par ce formulaire : on recharge celle enregistrée pour l'affichage
+        ArticleVendu.setPhoto(enchereService.SearchPhotoByArticleId(ArticleVendu.getNoArticle()));
         if (bindingResult.hasErrors()) {
-            System.out.println(bindingResult.getAllErrors());
-            return "view_bid_list";
+            Logger.log("Trace_ERROR.log","VenteControlleur: postEncheresModify - " + bindingResult.getAllErrors());
+            return afficherFormulaireVente(model, false, Retrait);
         } else {
             ArticleVendu.setRetrait(Retrait);
             ArticleVendu.setVendeur(UtilisateurConnecte);
             String result = enchereService.modifierVente(ArticleVendu);
             if(result != ErrorCode.NO_ERROR){
                 model.addAttribute("ErrorStringCode",result);
-                return "view_sale";
+                return afficherFormulaireVente(model, false, Retrait);
             }
             else{
                 return "redirect:/bid";
@@ -178,7 +178,8 @@ public class VenteControlleur {
         String result = enchereService.annulerVente(id);
         if(result != ErrorCode.NO_ERROR){
             model.addAttribute("ErrorStringCode",result);
-            return "view_sale";
+            model.addAttribute("ArticleVendu", enchereService.AfficherArticleById(id));
+            return afficherFormulaireVente(model, false, enchereService.SearchRetraitByArticleID(id));
         }
         else{
             return "redirect:/bid";
@@ -216,10 +217,22 @@ public class VenteControlleur {
         String result = enchereService.ajouterPhotoVente(articleVendu);
         if(result != ErrorCode.NO_ERROR){
             model.addAttribute("ErrorStringCode",result);
-            return "view_sale";
+            model.addAttribute("ArticleVendu", articleVendu);
+            return afficherFormulaireVente(model, false, enchereService.SearchRetraitByArticleID(id));
         }
         else{
             return "redirect:/bid";
         }
+    }
+
+    /**
+     * Prépare les données communes à la page view_sale (création ou modification d'une vente)
+     * et renvoie le nom de la vue. L'article doit déjà être dans le modèle sous "ArticleVendu".
+     */
+    private String afficherFormulaireVente(Model model, boolean isCreate, CRetrait retrait) {
+        model.addAttribute("isCreate", isCreate);
+        model.addAttribute("postValue", isCreate ? "/sale/create" : "/sale/modify");
+        model.addAttribute("retrait", retrait != null ? retrait : new CRetrait());
+        return "view_sale";
     }
 }
