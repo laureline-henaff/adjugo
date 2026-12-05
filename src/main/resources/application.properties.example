@@ -1,4 +1,4 @@
-spring.application.name=encheres
+spring.application.name=adjugo
 
 server.servlet.session.timeout=300
 #Internationalization = i18n
