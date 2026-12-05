@@ -1,0 +1,27 @@
+package fr.adjugo.Tools;
+
+import fr.adjugo.bll.CategorieService;
+import fr.adjugo.bo.CCategorie;
+import org.springframework.core.convert.converter.Converter;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class DateTimeConverter implements Converter<String, LocalDateTime> {
+
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
+
+    @Override
+    public LocalDateTime convert(String source) {
+        // Champ de date laissé vide : pas de date (la validation @NotNull signalera l'oubli)
+        if (source == null || source.isBlank()) {
+            return null;
+        }
+        return LocalDateTime.parse(source, FORMATTER);
+    }
+
+    public DateTimeConverter() {
+        super();
+    }
+}

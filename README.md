@@ -78,15 +78,15 @@ Les messages de validation des formulaires (`validation.*`) y sont également, s
 ## Structure du projet
 
 ```
-src/main/java/fr/eni/encheres/
-├── EncheresApplication.java   point d'entrée Spring Boot
+src/main/java/fr/adjugo/
+├── AdjugoApplication.java     point d'entrée Spring Boot
 ├── Controlleur/               contrôleurs MVC (enchères, ventes, utilisateurs, catégories, connexion)
 ├── bll/                       services métier (interfaces + Impl/)
 ├── dal/                       accès aux données (DAO, JdbcTemplate)
 ├── bo/                        objets métier (article, enchère, utilisateur, catégorie, retrait)
 ├── configuration/             sécurité, langues, convertisseurs
 ├── exceptions/                exceptions et codes métier
-├── Logger/                    journalisation dans EVENT/*.log
+├── Logger/                    journalisation dans EVENT/ (Trace_INFO.log, Trace_ERROR.log)
 └── Tools/                     utilitaires (BCrypt, conversion de dates, upload)
 
 src/main/resources/
@@ -100,5 +100,5 @@ src/main/resources/
 
 - Les photos envoyées sont copiées dans `static/images` sur le classpath : elles sont perdues à chaque recompilation et l'envoi échoue si l'application tourne depuis un `.jar`.
 - La modification d'une vente ne met pas à jour l'adresse de retrait en base.
-- Le fichier de test `EncheresApplicationTests` charge tout le contexte et nécessite donc une base SQL Server accessible.
+- Le fichier de test `AdjugoApplicationTests` charge tout le contexte et nécessite donc une base SQL Server accessible.
 - Les journaux applicatifs sont écrits dans le dossier `EVENT/` (ignoré par git).
