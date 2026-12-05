@@ -1,64 +1,65 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-	data-th-replace="~{fragments/layout::layout(contenuPage=~{:: .center-main}, title=~{:: title},ressources=~{:: link})}">
-<title th:text="#{category}"></title>
-<link rel="stylesheet" data-th-href="@{/css/form.css}">
-<link rel="stylesheet" data-th-href="@{/css/table.css}">
-<main class="center-main">
-	<h1 th:text="#{category}"></h1>
-	<br>
-	<br> <br>
-	<table>
-		<thead>
-			<tr>
-				<th class="enteteColonne" th:text="#{category}"></th>
-				<th class="enteteColonne" th:text="#{action}"></th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr data-th-if="${CategorieId != null}"
-				data-th-each="item : ${CategorieId}">
-			<tr data-th-unless="${CategorieId != null}"
-				data-th-each="item : ${CategorieSession}">
-				<td data-th-text="${item.getLibelle()}"></td>
-				<td><a
-					data-th-href="@{/category/modify(id=${item.getNoCategorie()})}"
-					data-th-if="${#authorization.expression('isAuthenticated()')}" th:text="#{modify.label}">
-				</a> <a data-th-href="@{/category/delete(id=${item.getNoCategorie()})}"
-					data-th-if="${#authorization.expression('isAuthenticated()')}" th:text="#{delete.label}">
-				</a></td>
-			</tr>
-		</tbody>
-	</table>
-	<BR>
-	<form action="/category/create" method="post"
-		data-th-if="${#authorization.expression('isAuthenticated()') and isNotModify}"
-		class="form-genre">
-		<h2 th:text="#{NewCategorie.label}"></h2>
-		<ul class="flex-outer">
-			<li><label for="inputTitre1" th:text="#{titlecategorie.label}"> </label> <input
-				type="text" name="libelle" id="inputTitre1" /></li>
-		</ul>
-		<BR>
-		<button type="submit"  th:text="#{createButton.label}">
-		</button>
-	</form>
-	<form data-th-object="${CategorieId}" action="/category/modify"
-		method="post"
-		data-th-if="${#authorization.expression('isAuthenticated()') and not isNotModify and CategorieId != null}"
-		class="form-genre">
-		<h2  th:text="#{modifycategorie.label}"></h2>
-		<ul class="flex-outer">
-			<li><input type="hidden" data-th-value="*{noCategorie}"
-				name="id" /></li>
-			<li><label for="inputTitre2" th:text="#{titlecategorie.label}"> </label> <input
-				type="text" data-th-value="*{libelle}" name="libelle"
-				id="inputTitre2" /></li>
-		</ul>
-		<BR>
-		<button type="submit" th:text="#{modify.label}">
+	  data-th-replace="~{fragments/layouts/layout :: layout(
+				 	title=~{:: title},
+				 	contenuPage=~{:: main},
+				 	ressources=~{})}">
+<head>
+	<title th:text="#{category}"></title>
+</head>
+<body>
+<main class="page page-narrow">
+	<div class="page-header">
+		<h1 th:text="#{category}"></h1>
+	</div>
 
-		</button>
+	<form action="/category/create" method="post" class="card"
+		data-th-if="${#authorization.expression('isAuthenticated()') and isNotModify}">
+		<div class="card-title" th:text="#{NewCategorie.label}"></div>
+		<div class="bid-form" style="margin: 0; padding: 0; border: 0;">
+			<div class="field">
+				<label for="inputTitre1" th:text="#{titlecategorie.label}"></label>
+				<input type="text" name="libelle" id="inputTitre1" required />
+			</div>
+			<button type="submit" th:text="'+ ' + #{createButton.label}"></button>
+		</div>
 	</form>
+
+	<form data-th-object="${CategorieId}" action="/category/modify" method="post" class="card"
+		data-th-if="${#authorization.expression('isAuthenticated()') and not isNotModify and CategorieId != null}">
+		<div class="card-title" th:text="#{modifycategorie.label}"></div>
+		<input type="hidden" data-th-value="*{noCategorie}" name="id" />
+		<div class="bid-form" style="margin: 0; padding: 0; border: 0;">
+			<div class="field">
+				<label for="inputTitre2" th:text="#{titlecategorie.label}"></label>
+				<input type="text" data-th-value="*{libelle}" name="libelle" id="inputTitre2" required />
+			</div>
+			<a class="btn btn-secondary" href="/category" th:text="#{cancelButton.label}"></a>
+			<button type="submit" th:text="#{modify.label}"></button>
+		</div>
+	</form>
+
+	<div class="table-wrap" style="margin-top: 1.5rem;">
+		<table>
+			<thead>
+				<tr>
+					<th th:text="#{category}"></th>
+					<th style="text-align: right;" th:text="#{action}"></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr data-th-each="item : ${CategorieSession}">
+					<td><strong data-th-text="${item.getLibelle()}"></strong></td>
+					<td class="cell-actions" style="text-align: right;">
+						<a class="btn btn-sm btn-secondary" data-th-href="@{/category/modify(id=${item.getNoCategorie()})}"
+							data-th-if="${#authorization.expression('isAuthenticated()')}" th:text="#{modify.label}"></a>
+						<a class="btn btn-sm btn-ghost-danger" data-th-href="@{/category/delete(id=${item.getNoCategorie()})}"
+							data-th-if="${#authorization.expression('isAuthenticated()')}" th:text="#{delete.label}"></a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
 </main>
+</body>
 </html>

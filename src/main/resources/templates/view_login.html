@@ -2,31 +2,24 @@
 <html xmlns:th="http://www.thymeleaf.org"
 	  data-th-replace="~{fragments/layouts/layout :: layout(
 				 	title=~{:: title},
-				 	contenuPage=~{:: .center-main},
-				 	ressources=~{:: #ressources-css})}">
+				 	contenuPage=~{:: main},
+				 	ressources=~{})}">
 <head>
 <meta charset="UTF-8">
 <title data-th-text="#{connexion.title}"></title>
-<th:block id="ressources-css">
-	<link rel="stylesheet" data-th-href="@{/css/general.css}">
-	<link rel="stylesheet" data-th-href="@{/css/form.css}">
-	<link rel="stylesheet" data-th-href="@{/css/login.css}">
-</th:block>
 </head>
 <body>
-	<main class="center-main">
-		<div class="login-form">
-			<div class="left">
-				<form
-					data-th-replace="~{fragments/layouts/layout-login :: login-form('Se connecter', '/login')}"></form>
+	<main class="page">
+		<div class="auth">
+			<div class="auth-form">
+				<form data-th-replace="~{fragments/layouts/layout-login :: login-form('Se connecter', '/login')}"></form>
 			</div>
-			<div class="right">
+			<div class="auth-side">
+				<img data-th-src="@{/images/encheres.png}" alt="">
+				<h2 data-th-text="#{nom-application}"></h2>
+				<p data-th-text="#{signUp.text}"></p>
 				<form method="get" action="/users/create">
-					<ul class="flex-outer">
-						<li>
-							<button type="submit" id="createAccount" data-th-text="#{signUpButton.label}"></button>
-						</li>
-					</ul>
+					<button type="submit" id="createAccount" class="btn" data-th-text="#{signUpButton.label}"></button>
 				</form>
 			</div>
 		</div>

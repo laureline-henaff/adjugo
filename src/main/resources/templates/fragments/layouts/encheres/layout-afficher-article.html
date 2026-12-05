@@ -1,31 +1,23 @@
-<link xmlns:th="http://www.thymeleaf.org" rel="stylesheet"
-	data-th-href="@{/css/general.css}">
-<link xmlns:th="http://www.thymeleaf.org" rel="stylesheet"
-	data-th-href="@{/css/form.css}">
-<div data-th-fragment="article-detail(action)"
+<!-- Carte d'un article mis en vente -->
+<div xmlns:th="http://www.thymeleaf.org" data-th-fragment="article-detail(action)" class="article-card"
 	data-th-each="enchere : ${encheres}">
-	<form xmlns:th="http://www.thymeleaf.org" data-th-action="@{${action}}"
-		id="afficherArticle" method="get">
-		<img data-th-if="${enchere.photo != null}" data-th-src="${enchere.photo}" alt="Votre Image">
-		<div>
-			<div class="line">
-				<div id="inputNomProduit" data-th-text="${enchere.nomArticle}"></div>
-			</div>
-			<div class="line">
-				<span class="detailArticle"
-					data-th-text="#{price.label} + ${enchere.miseAPrix} + ' points' "></span>
-			</div>
-			<div class="line">
-				<span class="detailArticle"
-					data-th-text="#{endOfBid.label} +  ${enchere.dateFinEncheres}"></span>
-			</div>
-			<div class="line">
-				<span class="detailArticle"
-					data-th-text="#{seller.label}"></span>
-				<a data-th-href="@{'/users/detail?id=' + ${enchere.vendeur.noUtilisateur}}" data-th-text="${enchere.vendeur.prenom} + ' ' + ${enchere.vendeur.nom}"></a>
+	<form data-th-action="@{${action}}" method="get">
+		<div class="thumb">
+			<img data-th-if="${enchere.photo != null}" data-th-src="${enchere.photo}" alt="">
+			<img data-th-if="${enchere.photo == null}" class="placeholder" data-th-src="@{/images/encheres.png}" alt="">
+			<span class="badge" data-th-if="${enchere.categorie != null}" data-th-text="${enchere.categorie.libelle}"></span>
+		</div>
+		<div class="article-body">
+			<h2 class="article-title" data-th-text="${enchere.nomArticle}"></h2>
+			<span class="price"><span data-th-text="${enchere.miseAPrix}"></span><small>points</small></span>
+			<div class="article-meta">
+				<span data-th-text="#{endOfBid.label} + ${#temporals.format(enchere.dateFinEncheres, 'dd/MM/yyyy HH:mm')}"></span>
+				<span><span data-th-text="#{seller.label}"></span>
+					<a data-th-href="@{'/users/detail?id=' + ${enchere.vendeur.noUtilisateur}}"
+						data-th-text="${enchere.vendeur.prenom} + ' ' + ${enchere.vendeur.nom}"></a></span>
 			</div>
 			<input type="hidden" name="id" data-th-value="${enchere.noArticle}">
-			<button  type="submit" th:text="#{selldetail.label}"></button>
+			<button type="submit" class="btn-block" th:text="#{selldetail.label}"></button>
 		</div>
 	</form>
 </div>

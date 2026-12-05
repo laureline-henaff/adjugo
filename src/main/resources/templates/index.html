@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
 	  data-th-replace="~{fragments/layouts/layout :: layout(
-					contenuPage=~{:: .center-main},
+					contenuPage=~{:: main},
 					title=~{:: title},
 					ressources=~{})}">
 <head>
 <title data-th-text="#{index.title}"></title>
-</head>	
+</head>
 <body>
-	<main class="center-main">
-		<section class="center-section">
-			<h1 style="text-align: center;" data-th-text="#{index.h1}"></h1>
+	<main class="page">
+		<section class="hero">
+			<img data-th-src="@{/images/encheres.png}" alt="">
+			<h1 data-th-text="#{index.h1}"></h1>
+			<div class="actions">
+				<a class="btn" href="/bid" data-th-text="#{listeEncheres.h1}"></a>
+				<a class="btn btn-secondary" href="/login"
+					data-th-if="${not #authorization.expression('isAuthenticated()')}"
+					data-th-text="#{login.label}"></a>
+				<a class="btn btn-secondary" href="/sale/create"
+					data-th-if="${#authorization.expression('isAuthenticated()')}"
+					data-th-text="#{img.title.vendre}"></a>
+			</div>
 		</section>
 	</main>
 </body>

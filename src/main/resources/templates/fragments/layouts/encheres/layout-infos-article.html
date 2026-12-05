@@ -1,0 +1,29 @@
+<!-- Bloc commun : photo de l'article -->
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="photo(article)" class="thumb">
+	<img th:if="${article.photo != null}" th:src="${article.photo}" alt="">
+	<img th:if="${article.photo == null}" class="placeholder" th:src="@{/images/encheres.png}" alt="">
+	<span class="badge" th:if="${article.categorie != null}" th:text="${article.categorie.libelle}"></span>
+</div>
+
+<!-- Bloc commun : caractéristiques de l'article -->
+<dl xmlns:th="http://www.thymeleaf.org" th:fragment="infos(article)" class="info-list">
+	<div class="row" th:if="${article.categorie != null}">
+		<dt th:text="#{category.label}"></dt><dd th:text="${article.categorie.libelle}"></dd>
+	</div>
+	<div class="row">
+		<dt th:text="#{startingBids.label}"></dt><dd th:text="${article.miseAPrix} + ' points'"></dd>
+	</div>
+	<div class="row">
+		<dt th:text="#{endDate.label}"></dt>
+		<dd th:text="${#temporals.format(article.dateFinEncheres, 'dd/MM/yyyy HH:mm')}"></dd>
+	</div>
+	<div class="row" th:if="${article.retrait != null}">
+		<dt th:text="#{withdrawal.label}"></dt>
+		<dd><span th:text="${article.retrait.rue}"></span><br>
+			<span th:text="${article.retrait.code_postal} + ' ' + ${article.retrait.ville}"></span></dd>
+	</div>
+	<div class="row" th:if="${article.vendeur != null}">
+		<dt th:text="#{seller.label}"></dt>
+		<dd><a th:href="@{'/users/detail?id=' + ${article.vendeur.noUtilisateur}}" th:text="${article.vendeur.pseudo}"></a></dd>
+	</div>
+</dl>

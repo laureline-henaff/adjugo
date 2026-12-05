@@ -1,51 +1,55 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      data-th-replace="~{fragments/layout::layout(contenuPage=~{:: .center-main}, title=~{:: title},ressources=~{:: link})}">
-<title th:text="#{listEncherisseurs}"></title>
-<link rel="stylesheet" data-th-href="@{/css/demo-form.css}">
-<main class="center-main">
-  <div class="center-avis">
-    <h1 th:text="#{Encherisseurs.label}"></h1>
-    <BR>
-    <BR>
-    <div class="top">
-      <img data-th-if="${Vente.getPhoto() != null}" data-th-src="${Vente.getPhoto()}" alt="Votre Image">
-      <div class="line">
-        <span th:text="${Vente.getNomArticle()}"></span>
-      </div>
-      <div class="line">
-         <span th:text="#{description.label} + ${Vente.getDescription()}"></span>
-      </div>
-      <div class="line">
-        <span th:text="#{category.label} + ${Vente.getCategorie().getLibelle()}"></span>
-      </div>
-      <div class="line">
-        <span th:text="#{MOffre.label} + ${MOffre} + ' pts par ' + ${MOffreUser}"></span>
-      </div>
-      <div class="line">
-        <span th:text="#{startingBids.label} + ${Vente.getMiseAPrix()} + ' points'"></span>
-      </div>
-      <div class="line">
-        <span th:text="#{endDate.label} + ${Vente.getDateFinEncheres()}"></span>
-      </div>
-    </div>
-    <table>
-      <thead>
-      <tr>
-        <th th:text="#{NameEncherisseur.label}"></th>
-        <th th:text="#{purpose}">Proposition</th>
-        <th th:text="#{EnchereDate.label}"></th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr data-th-if="${Encheres != null}" data-th-each="item : ${Encheres}">
-        <td data-th-text="${item.getUtilisateur().getPseudo()}"></td>
-        <td data-th-text="${item.getMontant_enchere()} + ' points'"></td>
-        <td data-th-text="${item.getDateEnchere()}"></td>
-      </tr>
-      </tbody>
-    </table>
-    <BR>
-  </div>
+	  data-th-replace="~{fragments/layouts/layout :: layout(
+				 	title=~{:: title},
+				 	contenuPage=~{:: main},
+				 	ressources=~{})}">
+<head>
+	<title th:text="#{listEncherisseurs}"></title>
+</head>
+<body>
+<main class="page">
+	<div class="page-header">
+		<div>
+			<h1 th:text="#{Encherisseurs.label}"></h1>
+			<p class="subtitle" th:text="${Vente.nomArticle}"></p>
+		</div>
+	</div>
+	<div class="card">
+		<div class="article-detail">
+			<div th:replace="~{fragments/layouts/encheres/layout-infos-article :: photo(${Vente})}"></div>
+			<div>
+				<h2 th:text="${Vente.nomArticle}"></h2>
+				<p class="subtitle" th:text="${Vente.description}"></p>
+				<div class="highlight" data-th-if="${MOffre != null and MOffreUser != null}">
+					<div>
+						<div class="label" th:text="#{MOffre.label}"></div>
+						<span th:text="${MOffreUser}"></span>
+					</div>
+					<span class="price"><span th:text="${MOffre}"></span><small>pts</small></span>
+				</div>
+				<dl th:replace="~{fragments/layouts/encheres/layout-infos-article :: infos(${Vente})}"></dl>
+			</div>
+		</div>
+	</div>
+	<div class="table-wrap" style="margin-top: 1.5rem;">
+		<table>
+			<thead>
+			<tr>
+				<th th:text="#{NameEncherisseur.label}"></th>
+				<th th:text="#{purpose}">Proposition</th>
+				<th th:text="#{EnchereDate.label}"></th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr data-th-if="${Encheres != null}" data-th-each="item : ${Encheres}">
+				<td data-th-text="${item.getUtilisateur().getPseudo()}"></td>
+				<td><span class="price" style="font-size: 1rem;"><span data-th-text="${item.getMontant_enchere()}"></span><small>points</small></span></td>
+				<td data-th-text="${#temporals.format(item.getDateEnchere(), 'dd/MM/yyyy HH:mm')}"></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
 </main>
+</body>
 </html>
