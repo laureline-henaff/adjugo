@@ -40,9 +40,11 @@
 ### Prérequis
 
 - JDK 17 ou plus récent
-- Une instance SQL Server contenant la base `ENI_ENCHERES` avec les tables `UTILISATEURS`, `ARTICLES_VENDUS`, `ENCHERES`, `CATEGORIES`, `RETRAITS` et les procédures stockées `SelectUserSQLSpringSecurity` et `SelectRoleSQLSpringSecurity` (utilisées par Spring Security pour l'authentification)
+- Une instance SQL Server contenant la base `adjugo` avec les tables `UTILISATEURS`, `ARTICLES_VENDUS`, `ENCHERES`, `CATEGORIES`, `RETRAITS` et les procédures stockées `SelectUserSQLSpringSecurity` et `SelectRoleSQLSpringSecurity` (utilisées par Spring Security pour l'authentification)
 
 > Le script de création de la base n'est pas inclus dans ce dépôt.
+
+> **Base existante nommée `ENI_ENCHERES` ?** Exécutez une fois le script [`sql/renommer-base-adjugo.sql`](sql/renommer-base-adjugo.sql) pour la renommer en `adjugo`, puis mettez à jour `databasename` dans votre `application.properties`.
 
 ### Configuration
 
@@ -94,6 +96,9 @@ src/main/resources/
 ├── static/css/theme.css       feuille de style de toute l'application
 ├── static/images/             icônes et photos des articles
 └── messages*.properties       traductions
+
+sql/
+└── renommer-base-adjugo.sql   renommage de l'ancienne base ENI_ENCHERES en adjugo
 ```
 
 ## Limites connues
