@@ -8,32 +8,32 @@ import jakarta.validation.constraints.*;
 public class CUtilisateur  implements Serializable {
 
     private int noUtilisateur;
-    @NotBlank(message = "Le pseudo n'est pas correcte")
+    @NotBlank(message = "{validation.user.pseudo}")
     @Size(max=250)
     private String pseudo;
-    @NotBlank(message = "Le nom n'est pas correcte")
+    @NotBlank(message = "{validation.user.nom}")
     @Size(max=250)
     private String nom;
-    @NotBlank(message = "Le prénom n'est pas correcte")
+    @NotBlank(message = "{validation.user.prenom}")
     @Size(max=250)
     private String prenom;
-    @NotBlank(message = "L'email n'est pas correcte")
+    @NotBlank(message = "{validation.user.email}")
     @Size(max=250)
     @Email
     private String email;
-    @NotBlank(message = "Le téléphone n'est pas correcte")
+    @NotBlank(message = "{validation.user.telephone}")
     @Size(max=250)
     private String telephone;
-    @NotBlank(message = "La rue n'est pas correcte")
+    @NotBlank(message = "{validation.user.rue}")
     @Size(max=250)
     private String rue;
     @Max(99999)
     @Min(1)
     private int codePostal;
-    @NotBlank(message = "La ville n'est pas correcte")
+    @NotBlank(message = "{validation.user.ville}")
     @Size(max=250)
     private String ville;
-    @NotBlank(message = "Le mot de passe n'est pas correcte")
+    @NotBlank(message = "{validation.user.motdepasse}")
     @Size(max=250, min=8)
     private String motdepasse;
     @Min(0)

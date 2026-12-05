@@ -7,17 +7,17 @@ import java.time.LocalDateTime;
 
 public class CArticleVendu {
     private int noArticle;
-    @NotBlank(message = "Le nom de l'article n'est pas correcte")
+    @NotBlank(message = "{validation.article.nom}")
     @Size(max=250)
     private String nomArticle;
-    @NotBlank(message = "La description n'est pas correcte")
+    @NotBlank(message = "{validation.article.description}")
     @Size(max=400)
     private String description;
-    @NotNull(message = "La date de début des enchères ne peut pas être nulle")
+    @NotNull(message = "{validation.article.dateDebut}")
     private LocalDateTime dateDebutEncheres;
 
-    @NotNull(message = "La date de fin des enchères ne peut pas être nulle")
-    @Future(message = "La date de fin des enchères doit être dans le futur")
+    @NotNull(message = "{validation.article.dateFin}")
+    @Future(message = "{validation.article.dateFin.future}")
     private LocalDateTime dateFinEncheres;
     @Min(0)
     private int miseAPrix = 0;

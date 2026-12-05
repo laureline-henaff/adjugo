@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 
 public class CCategorie {
     private int noCategorie;
-    @NotBlank(message = "Le libelle n'est pas correcte")
+    @NotBlank(message = "{validation.categorie.libelle}")
     @Size(max=250)
     private String libelle;
     public CCategorie() {
