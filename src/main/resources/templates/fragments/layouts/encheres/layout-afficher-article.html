@@ -1,18 +1,27 @@
 <!-- Carte d'un article mis en vente -->
 <div xmlns:th="http://www.thymeleaf.org" data-th-fragment="article-detail(action)" class="article-card"
-	data-th-each="enchere : ${encheres}">
+	data-th-each="enchere : ${encheres}"
+	data-th-with="maintenant=${#temporals.createNow()},
+	              offre=${enchere.prixVente > enchere.miseAPrix}">
 	<form data-th-action="@{${action}}" method="get">
 		<div class="thumb">
-			<img data-th-if="${enchere.photo != null}" data-th-src="${enchere.photo}" alt="">
-			<img data-th-if="${enchere.photo == null}" class="placeholder" data-th-src="@{/images/encheres.png}" alt="">
+			<img data-th-if="${enchere.photo != null}" data-th-src="${enchere.photo}" data-th-alt="${enchere.nomArticle}" loading="lazy">
+			<th:block data-th-if="${enchere.photo == null}"><svg data-th-replace="~{fragments/icones :: photo}"></svg></th:block>
 			<span class="badge" data-th-if="${enchere.categorie != null}" data-th-text="${enchere.categorie.libelle}"></span>
+			<th:block data-th-replace="~{fragments/layouts/encheres/layout-afficher-article :: etat(${enchere}, ${maintenant})}"></th:block>
 		</div>
 		<div class="article-body">
 			<h2 class="article-title" data-th-text="${enchere.nomArticle}"></h2>
-			<span class="price"><span data-th-text="${enchere.miseAPrix}"></span><small>points</small></span>
+			<div class="price-line">
+				<span class="price-label" data-th-text="${offre} ? #{card.currentBid} : #{card.startingPrice}"></span>
+				<span class="price"><span data-th-text="${offre} ? ${enchere.prixVente} : ${enchere.miseAPrix}"></span><small>pts</small></span>
+			</div>
 			<div class="article-meta">
-				<span data-th-text="#{endOfBid.label} + ${#temporals.format(enchere.dateFinEncheres, 'dd/MM/yyyy HH:mm')}"></span>
-				<span><span data-th-text="#{seller.label}"></span>
+				<span><svg data-th-replace="~{fragments/icones :: horloge}"></svg>
+					<span data-th-text="#{card.endsOn} + ' ' + ${#temporals.format(enchere.dateFinEncheres, 'dd/MM/yyyy HH:mm')}"></span></span>
+				<span data-th-if="${enchere.retrait != null}"><svg data-th-replace="~{fragments/icones :: lieu}"></svg>
+					<span data-th-text="${enchere.retrait.ville}"></span></span>
+				<span><svg data-th-replace="~{fragments/icones :: utilisateur}"></svg>
 					<a data-th-href="@{'/users/detail?id=' + ${enchere.vendeur.noUtilisateur}}"
 						data-th-text="${enchere.vendeur.prenom} + ' ' + ${enchere.vendeur.nom}"></a></span>
 			</div>
@@ -21,3 +30,22 @@
 		</div>
 	</form>
 </div>
+
+<!-- Badge d'état calculé à partir des dates de l'enchère -->
+<th:block xmlns:th="http://www.thymeleaf.org" data-th-fragment="etat(article, maintenant)">
+	<span class="badge state badge-muted"
+		data-th-if="${article.dateDebutEncheres != null and maintenant.isBefore(article.dateDebutEncheres)}"
+		data-th-text="#{state.upcoming}"></span>
+	<span class="badge state badge-muted"
+		data-th-if="${article.dateFinEncheres != null and maintenant.isAfter(article.dateFinEncheres)}"
+		data-th-text="#{state.finished}"></span>
+	<span class="badge state badge-gold"
+		data-th-if="${article.dateFinEncheres != null and not maintenant.isAfter(article.dateFinEncheres)
+			and maintenant.plusDays(2).isAfter(article.dateFinEncheres)
+			and (article.dateDebutEncheres == null or not maintenant.isBefore(article.dateDebutEncheres))}"
+		data-th-text="#{state.ending}"></span>
+	<span class="badge state badge-success"
+		data-th-if="${article.dateFinEncheres != null and not maintenant.plusDays(2).isAfter(article.dateFinEncheres)
+			and (article.dateDebutEncheres == null or not maintenant.isBefore(article.dateDebutEncheres))}"
+		data-th-text="#{state.ongoing}"></span>
+</th:block>

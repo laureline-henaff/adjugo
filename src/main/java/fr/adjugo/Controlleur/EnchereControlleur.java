@@ -264,6 +264,13 @@ public class EnchereControlleur {
 		if(result != ErrorCode.NO_ERROR){
 			Logger.log("Trace_ERROR.log","Controlleur Enchere: postEncheresPropose - " + result);
 			model.addAttribute("ErrorStringCode",result);
+			// La page d'enchère a besoin de l'article et de la meilleure offre pour s'afficher
+			model.addAttribute("Vente", ArticleVendu);
+			int MOffre = enchereService.IsMaxOffre(enchere);
+			model.addAttribute("MOffre", MOffre);
+			model.addAttribute("MOffreUser", MOffre > 0
+					? utilisateurService.ViewProfil(enchereService.IsUserMaxOffre(enchere, MOffre)).getPseudo()
+					: null);
 			return "view_bid_add";
 		}
 		else{

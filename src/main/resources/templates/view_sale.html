@@ -19,7 +19,7 @@
 		<div class="article-detail">
 			<div class="thumb">
 				<img data-th-if="${ArticleVendu.photo != null}" data-th-src="${ArticleVendu.photo}" alt="">
-				<img data-th-if="${ArticleVendu.photo == null}" class="placeholder" th:src="@{/images/encheres.png}" alt="">
+				<th:block data-th-if="${ArticleVendu.photo == null}"><svg th:replace="~{fragments/icones :: photo}"></svg></th:block>
 			</div>
 			<form action="/sale/upload" method="post" enctype="multipart/form-data" class="field">
 				<input type="hidden" name="idPhoto" data-th-value="${ArticleVendu.noArticle}">

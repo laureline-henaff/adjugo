@@ -9,6 +9,7 @@
 </head>
 <body>
 <main class="page">
+	<a class="back-link" data-th-href="@{/bid/detail(id=${Vente.noArticle})}"><svg th:replace="~{fragments/icones :: retour}"></svg><span th:text="${Vente.nomArticle}"></span></a>
 	<div class="page-header">
 		<div>
 			<h1 th:text="#{Encherisseurs.label}"></h1>
@@ -23,7 +24,7 @@
 				<p class="subtitle" th:text="${Vente.description}"></p>
 				<div class="highlight" data-th-if="${MOffre != null and MOffreUser != null}">
 					<div>
-						<div class="label" th:text="#{MOffre.label}"></div>
+						<div class="label" th:text="${#strings.trim(#strings.replace(#messages.msg('MOffre.label'), ':', ''))}"></div>
 						<span th:text="${MOffreUser}"></span>
 					</div>
 					<span class="price"><span th:text="${MOffre}"></span><small>pts</small></span>
@@ -43,7 +44,8 @@
 			</thead>
 			<tbody>
 			<tr data-th-if="${Encheres != null}" data-th-each="item : ${Encheres}">
-				<td data-th-text="${item.getUtilisateur().getPseudo()}"></td>
+				<td><span class="cell-user"><span class="initial" data-th-text="${#strings.substring(item.getUtilisateur().getPseudo(), 0, 1)}"></span>
+					<strong data-th-text="${item.getUtilisateur().getPseudo()}"></strong></span></td>
 				<td><span class="price" style="font-size: 1rem;"><span data-th-text="${item.getMontant_enchere()}"></span><small>points</small></span></td>
 				<td data-th-text="${#temporals.format(item.getDateEnchere(), 'dd/MM/yyyy HH:mm')}"></td>
 			</tr>
