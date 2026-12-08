@@ -1,29 +1,39 @@
 <!-- Bloc commun : photo de l'article -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="photo(article)" class="thumb">
-	<img th:if="${article.photo != null}" th:src="${article.photo}" alt="">
-	<img th:if="${article.photo == null}" class="placeholder" th:src="@{/images/encheres.png}" alt="">
+	<img th:if="${article.photo != null}" th:src="${article.photo}" th:alt="${article.nomArticle}">
+	<th:block th:if="${article.photo == null}"><svg th:replace="~{fragments/icones :: photo}"></svg></th:block>
 	<span class="badge" th:if="${article.categorie != null}" th:text="${article.categorie.libelle}"></span>
+	<th:block th:if="${article.dateFinEncheres != null}"><th:block
+		th:replace="~{fragments/layouts/encheres/layout-afficher-article :: etat(${article}, ${#temporals.createNow()})}"></th:block></th:block>
 </div>
 
-<!-- Bloc commun : caractéristiques de l'article -->
+<!-- Bloc commun : caractéristiques de l'article (libellés sans les deux-points finaux) -->
 <dl xmlns:th="http://www.thymeleaf.org" th:fragment="infos(article)" class="info-list">
 	<div class="row" th:if="${article.categorie != null}">
-		<dt th:text="#{category.label}"></dt><dd th:text="${article.categorie.libelle}"></dd>
+		<dt><svg th:replace="~{fragments/icones :: categories}"></svg>
+			<span th:text="${#strings.trim(#strings.replace(#messages.msg('category.label'), ':', ''))}"></span></dt>
+		<dd th:text="${article.categorie.libelle}"></dd>
 	</div>
 	<div class="row">
-		<dt th:text="#{startingBids.label}"></dt><dd th:text="${article.miseAPrix} + ' points'"></dd>
+		<dt><svg th:replace="~{fragments/icones :: etiquette}"></svg>
+			<span th:text="${#strings.trim(#strings.replace(#messages.msg('startingBids.label'), ':', ''))}"></span></dt>
+		<dd th:text="${article.miseAPrix} + ' points'"></dd>
 	</div>
 	<div class="row">
-		<dt th:text="#{endDate.label}"></dt>
+		<dt><svg th:replace="~{fragments/icones :: horloge}"></svg>
+			<span th:text="${#strings.trim(#strings.replace(#messages.msg('endDate.label'), ':', ''))}"></span></dt>
 		<dd th:text="${#temporals.format(article.dateFinEncheres, 'dd/MM/yyyy HH:mm')}"></dd>
 	</div>
 	<div class="row" th:if="${article.retrait != null}">
-		<dt th:text="#{withdrawal.label}"></dt>
+		<dt><svg th:replace="~{fragments/icones :: lieu}"></svg>
+			<span th:text="${#strings.trim(#strings.replace(#messages.msg('withdrawal.label'), ':', ''))}"></span></dt>
 		<dd><span th:text="${article.retrait.rue}"></span><br>
 			<span th:text="${article.retrait.code_postal} + ' ' + ${article.retrait.ville}"></span></dd>
 	</div>
 	<div class="row" th:if="${article.vendeur != null}">
-		<dt th:text="#{seller.label}"></dt>
-		<dd><a th:href="@{'/users/detail?id=' + ${article.vendeur.noUtilisateur}}" th:text="${article.vendeur.pseudo}"></a></dd>
+		<dt><svg th:replace="~{fragments/icones :: utilisateur}"></svg>
+			<span th:text="${#strings.trim(#strings.replace(#messages.msg('seller.label'), ':', ''))}"></span></dt>
+		<dd class="cell-user" style="justify-content: flex-end;"><span class="initial initial-sm" th:text="${#strings.substring(article.vendeur.pseudo, 0, 1)}"></span>
+			<a th:href="@{'/users/detail?id=' + ${article.vendeur.noUtilisateur}}" th:text="${article.vendeur.pseudo}"></a></dd>
 	</div>
 </dl>

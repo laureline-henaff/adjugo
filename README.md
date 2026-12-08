@@ -44,6 +44,8 @@
 
 > Le script de création de la base n'est pas inclus dans ce dépôt.
 
+> **Données de démonstration :** le script [`sql/donnees-demo.sql`](sql/donnees-demo.sql) ajoute des catégories, cinq membres (mot de passe `motdepasse`, aucun administrateur) et quatorze articles illustrés par les photos de `static/images`. Il n'ajoute que ce qui manque et peut donc être relancé. À éviter sur une base de production.
+
 > **Base existante nommée `ENI_ENCHERES` ?** Exécutez une fois le script [`sql/renommer-base-adjugo.sql`](sql/renommer-base-adjugo.sql) pour la renommer en `adjugo`, puis mettez à jour `databasename` dans votre `application.properties`.
 
 ### Configuration
@@ -68,7 +70,7 @@ Sous Windows, utilisez `gradlew.bat bootRun`.
 
 ## Langues
 
-L'interface est traduite en français (par défaut) et en anglais. On change de langue avec les drapeaux de l'en-tête, ou en ajoutant `?language=fr` / `?language=en` à l'URL.
+L'interface est traduite en français (par défaut) et en anglais. On change de langue avec les boutons FR / EN de l'en-tête, ou en ajoutant `?language=fr` / `?language=en` à l'URL.
 
 Les textes sont dans `src/main/resources/` :
 
@@ -92,14 +94,37 @@ src/main/java/fr/adjugo/
 └── Tools/                     utilitaires (BCrypt, conversion de dates, upload)
 
 src/main/resources/
-├── templates/                 pages Thymeleaf (view_*.html) et fragments (en-tête, pied de page, layout)
+├── templates/                 pages Thymeleaf (view_*.html) et fragments (en-tête, pied de page, layout, icônes SVG)
 ├── static/css/theme.css       feuille de style de toute l'application
-├── static/images/             icônes et photos des articles
+├── static/images/             photos (accueil, connexion, articles de démonstration), favicon et envois des membres
 └── messages*.properties       traductions
 
 sql/
-└── renommer-base-adjugo.sql   renommage de l'ancienne base ENI_ENCHERES en adjugo
+├── renommer-base-adjugo.sql   renommage de l'ancienne base ENI_ENCHERES en adjugo
+└── donnees-demo.sql           données de démonstration (membres, articles, enchères)
 ```
+
+## Photos
+
+Les photos de `static/images` sont libres de droits (CC0 ou domaine public). Leur citation n'est pas obligatoire, mais leurs auteurs sont indiqués ci-dessous.
+
+| Fichier | Auteur | Source | Licence |
+|---|---|---|---|
+| `accueil-brocante.jpg` | Skitter Photo | [stocksnap.io](https://stocksnap.io/photo/antiques-shops-E64E613130) | CC0 |
+| `connexion-brocante.jpg` | harlemstaples | [flickr.com](https://www.flickr.com/photos/199866859@N06/55652517168) | Domaine public |
+| `article-pc-portable.jpg` | Image Catalog | [flickr.com](https://www.flickr.com/photos/132795455@N08/17652700524) | CC0 |
+| `article-velo.jpg` | Amsterdam free photos & pictures of the Dutch city | [flickr.com](https://www.flickr.com/photos/104736837@N03/10903156366) | CC0 |
+| `article-canape.jpg` | Anonyme | [rawpixel.com](https://www.rawpixel.com/image/5969574/sofa-couch) | CC0 |
+| `article-guitare.jpg` | Thomas Kelley | [stocksnap.io](https://stocksnap.io/photo/electric-guitar-SQ2DL1GFQF) | CC0 |
+| `article-appareil-photo.jpg` | XavierAP | [flickr.com](https://www.flickr.com/photos/30784528@N04/21575697304) | CC0 |
+| `article-veste-jean.jpg` | Anonyme | [rawpixel.com](https://www.rawpixel.com/image/5975282/photo-image-public-domain-bike) | CC0 |
+| `article-chaussures.jpg` | Anonyme | [rawpixel.com](https://www.rawpixel.com/image/6023074/photo-image-public-domain-nature-fashion) | CC0 |
+| `article-lampe.jpg` | Image Catalog | [flickr.com](https://www.flickr.com/photos/132795455@N08/22834299902) | CC0 |
+| `article-platine.jpg` | Jp Valery | [stocksnap.io](https://stocksnap.io/photo/turntable-vintage-4TEIRZ1U5L) | CC0 |
+| `article-expresso.jpg` | Nilo Velez | [wordpress.org](https://wordpress.org/photos/photo/97767858db/) | CC0 |
+| `article-chaises-rotin.jpg` | Nilo Velez | [wordpress.org](https://wordpress.org/photos/photo/7356639cc7/) | CC0 |
+| `article-casque.jpg` | Michael Burridge | [wordpress.org](https://wordpress.org/photos/photo/55861f0042/) | CC0 |
+| `article-table-basse.jpg` | Kristin Hardwick | [stocksnap.io](https://stocksnap.io/photo/coffee-table-8JQITZ05LX) | CC0 |
 
 ## Limites connues
 

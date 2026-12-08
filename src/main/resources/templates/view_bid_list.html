@@ -10,16 +10,20 @@
 <body>
 	<main class="page">
 		<div class="page-header">
-			<h1 th:text="#{listeEncheres.h1}"></h1>
-			<a class="btn" href="/sale/create" th:if="${#authorization.expression('isAuthenticated()')}"
-				th:text="'+ ' + #{img.title.vendre}"></a>
+			<div>
+				<span class="eyebrow" th:text="#{index.eyebrow}"></span>
+				<h1 th:text="#{listeEncheres.h1}"></h1>
+				<p class="subtitle" th:text="#{listeEncheres.subtitle}"></p>
+			</div>
+			<a class="btn btn-gold" href="/sale/create" th:if="${#authorization.expression('isAuthenticated()')}">
+				<svg th:replace="~{fragments/icones :: etiquette}"></svg><span th:text="#{img.title.vendre}"></span></a>
 		</div>
 		<form th:replace="~{fragments/layouts/encheres/layout-afficher-encheres :: enchere-detail('/bid')}"></form>
 		<div class="articles" th:unless="${#lists.isEmpty(encheres)}">
 			<div th:replace="~{fragments/layouts/encheres/layout-afficher-article :: article-detail('/bid/detail')}"></div>
 		</div>
 		<div class="empty" th:if="${#lists.isEmpty(encheres)}">
-			<img th:src="@{/images/encheres.png}" alt="">
+			<svg th:replace="~{fragments/icones :: recherche}"></svg>
 			<p th:text="#{noResult.label}"></p>
 		</div>
 		<div th:replace="~{fragments/layouts/encheres/layout-afficher-encheres :: pagination}"></div>

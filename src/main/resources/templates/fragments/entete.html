@@ -1,41 +1,39 @@
 <!-- En-tête -->
 <header xmlns:th="http://www.thymeleaf.org" th:fragment="entete"
-		xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="site-header">
-	<a class="brand" th:href="${#authorization.expression('isAuthenticated()') ? '/bid' : '/'}"
-		th:title="#{entete.title}">
-		<img th:src="@{/images/encheres.png}" alt="" id="logoEncheres" />
-		<span th:text="#{nom-application}">Enchères</span>
+		xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="site-header"
+		th:with="connecte=${#authorization.expression('isAuthenticated()')}">
+	<a class="brand" th:href="${connecte ? '/bid' : '/'}" th:title="#{entete.title}">
+		<span class="brand-mark"><svg th:replace="~{fragments/icones :: marteau}"></svg></span>
+		<span class="brand-text"><span th:text="#{nom-application}">adjugo</span><span class="brand-dot">.</span></span>
 	</a>
 	<div class="flags">
-		<a href="/?language=fr" th:title="#{img.title.flag.fr}"><img alt="Français" id="frFlag"
-			th:src="@{/images/france.png}"></a>
-		<a href="/?language=en" th:title="#{img.title.flag.en}"><img alt="English" id="enFlag"
-			th:src="@{/images/english.png}"></a>
+		<a href="/?language=fr" lang="fr" th:title="#{img.title.flag.fr}"
+			th:classappend="${#locale.language == 'fr'} ? 'active'">FR</a>
+		<a href="/?language=en" lang="en" th:title="#{img.title.flag.en}"
+			th:classappend="${#locale.language != 'fr'} ? 'active'">EN</a>
 	</div>
 	<nav class="main-nav">
 		<ul>
-			<li><a href="/bid" th:title="#{img.title.bid}"><img id="bid" th:src="@{/images/encheres.png}" alt="">
+			<li><a href="/bid" th:title="#{img.title.bid}"><svg th:replace="~{fragments/icones :: grille}"></svg>
 				<span th:text="#{img.title.bid}"></span></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}">
-				<a href="/sale/create" th:title="#{img.title.vendre}"><img id="vendre" th:src="@{/images/vendre.png}" alt="">
-				<span th:text="#{img.title.vendre}"></span></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}">
-				<a href="/users/detail?id=0" th:title="#{img.title.profil}"><img id="profil" th:src="@{/images/user.png}" alt="">
+			<li th:if="${connecte}">
+				<a href="/users/detail?id=0" th:title="#{img.title.profil}"><svg th:replace="~{fragments/icones :: utilisateur}"></svg>
 				<span th:text="#{img.title.profil}"></span></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}"
-				sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-				<a href="/category" th:title="#{img.title.category}"><img id="category" th:src="@{/images/categorie.png}" alt="">
+			<li th:if="${connecte}" sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
+				<a href="/category" th:title="#{img.title.category}"><svg th:replace="~{fragments/icones :: categories}"></svg>
 				<span th:text="#{img.title.category}"></span></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}"
-				sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
-				<a href="/users" th:title="#{img.title.userList}"><img id="userList" th:src="@{/images/userList.png}" alt="">
+			<li th:if="${connecte}" sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN')">
+				<a href="/users" th:title="#{img.title.userList}"><svg th:replace="~{fragments/icones :: utilisateurs}"></svg>
 				<span th:text="#{img.title.userList}"></span></a></li>
-			<li th:if="${not #authorization.expression('isAuthenticated()')}">
-				<a href="/login" th:title="#{connexion.title}"><img id="login" th:src="@{/images/user.png}" alt="">
-				<span th:text="#{connexion.title}"></span></a></li>
-			<li th:if="${#authorization.expression('isAuthenticated()')}" class="nav-logout">
-				<a href="/logout" th:title="#{img.title.logout}"><img id="logout" th:src="@{/images/logout.png}" alt="">
+			<li th:if="${connecte}" class="nav-logout">
+				<a href="/logout" th:title="#{img.title.logout}"><svg th:replace="~{fragments/icones :: deconnexion}"></svg>
 				<span th:text="#{img.title.logout}"></span></a></li>
+			<li th:if="${connecte}" class="nav-cta">
+				<a href="/sale/create" th:title="#{img.title.vendre}"><svg th:replace="~{fragments/icones :: etiquette}"></svg>
+				<span th:text="#{img.title.vendre}"></span></a></li>
+			<li th:unless="${connecte}" class="nav-cta">
+				<a href="/login" th:title="#{connexion.title}"><svg th:replace="~{fragments/icones :: connexion}"></svg>
+				<span th:text="#{connexion.title}"></span></a></li>
 		</ul>
 	</nav>
 </header>

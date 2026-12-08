@@ -10,17 +10,18 @@
 </head>
 <body>
 <main class="page">
-	<a href="/bid" th:text="'‹ ' + #{listeEncheres.h1}"></a>
-	<div class="card" style="margin-top: 1rem;">
+	<a class="back-link" href="/bid"><svg th:replace="~{fragments/icones :: retour}"></svg><span th:text="#{listeEncheres.h1}"></span></a>
+	<div class="card detail-card">
 		<div class="article-detail">
 			<div th:replace="~{fragments/layouts/encheres/layout-infos-article :: photo(${Vente})}"></div>
 			<div>
+				<span class="eyebrow" th:if="${Vente.categorie != null}" th:text="${Vente.categorie.libelle}"></span>
 				<h1 th:text="${Vente.nomArticle}"></h1>
 				<p class="subtitle" th:text="${Vente.description}"></p>
 
 				<div class="highlight" data-th-if="${MOffre != null and MOffreUser != null}">
 					<div>
-						<div class="label" th:text="#{MOffre.label}"></div>
+						<div class="label" th:text="${#strings.trim(#strings.replace(#messages.msg('MOffre.label'), ':', ''))}"></div>
 						<span th:text="${MOffreUser}"></span>
 					</div>
 					<span class="price"><span th:text="${MOffre}"></span><small>pts</small></span>
@@ -28,6 +29,7 @@
 
 				<dl th:replace="~{fragments/layouts/encheres/layout-infos-article :: infos(${Vente})}"></dl>
 
+				<div class="alert" data-th-if="${ErrorStringCode != null}" data-th-text="${ErrorStringCode}"></div>
 				<form action="/bid/purpose" method="post" class="bid-form"
 					data-th-if="${#authorization.expression('isAuthenticated()')}">
 					<input type="hidden" data-th-value="${Vente.getNoArticle()}" name="id">

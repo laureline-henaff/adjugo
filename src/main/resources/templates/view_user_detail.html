@@ -12,7 +12,7 @@
 	<main class="page page-narrow">
 		<div class="card" data-th-object="${user}">
 			<div class="profile-head">
-				<div class="avatar"><img data-th-src="@{/images/user.png}" alt=""></div>
+				<div class="avatar" data-th-text="${#strings.substring(user.pseudo, 0, 1)}"></div>
 				<div>
 					<h1 data-th-text="*{pseudo}"></h1>
 					<p class="subtitle" data-th-text="*{prenom} + ' ' + *{nom}"></p>
@@ -32,7 +32,7 @@
 				<div class="row"><dt data-th-text="#{postCode.label}"></dt><dd data-th-text="*{codePostal}"></dd></div>
 				<div class="row"><dt data-th-text="#{city.label}"></dt><dd data-th-text="*{ville}"></dd></div>
 				<div class="row"><dt data-th-text="#{credit.label}"></dt>
-					<dd><span class="price" style="font-size: 1rem;"><span data-th-text="*{credit}"></span><small>points</small></span></dd></div>
+					<dd><span class="price" style="font-size: 1.15rem;"><span data-th-text="*{credit}"></span><small>points</small></span></dd></div>
 			</dl>
 		</div>
 		<form class="card credits-form" method="post" action="/users/buycredits" th:if="${#authorization.expression('isAuthenticated()')}"

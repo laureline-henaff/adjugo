@@ -97,7 +97,7 @@ public class EnchereDAOImpl implements EnchereDAO {
         int min = 0;
         int max = 0;
         if(pageNumber > 1) {
-             min = (pageNumber * pageSize) -1;
+             min = (pageNumber - 1) * pageSize + 1;
              max = min + pageSize;
         }
         else{
@@ -144,7 +144,7 @@ public class EnchereDAOImpl implements EnchereDAO {
         int min = 0;
         int max = 0;
         if(pageNumber > 1) {
-            min = (pageNumber * pageSize) -1;
+            min = (pageNumber - 1) * pageSize + 1;
             max = min + pageSize;
         }
         else{

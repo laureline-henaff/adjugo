@@ -8,18 +8,34 @@
 <title data-th-text="#{index.title}"></title>
 </head>
 <body>
-	<main class="page">
-		<section class="hero">
-			<img data-th-src="@{/images/encheres.png}" alt="">
+	<main class="page home">
+		<section class="hero" data-th-style="'background-image: url(' + @{/images/accueil-brocante.jpg} + ')'">
+			<span class="eyebrow" data-th-text="#{index.eyebrow}"></span>
 			<h1 data-th-text="#{index.h1}"></h1>
+			<p data-th-text="#{index.lead}"></p>
 			<div class="actions">
-				<a class="btn" href="/bid" data-th-text="#{listeEncheres.h1}"></a>
+				<a class="btn btn-gold" href="/bid"><svg data-th-replace="~{fragments/icones :: grille}"></svg>
+					<span data-th-text="#{index.cta.bids}"></span></a>
 				<a class="btn btn-secondary" href="/login"
 					data-th-if="${not #authorization.expression('isAuthenticated()')}"
 					data-th-text="#{login.label}"></a>
 				<a class="btn btn-secondary" href="/sale/create"
 					data-th-if="${#authorization.expression('isAuthenticated()')}"
 					data-th-text="#{img.title.vendre}"></a>
+			</div>
+		</section>
+		<section class="steps">
+			<div class="step">
+				<span class="step-icon"><svg data-th-replace="~{fragments/icones :: photo}"></svg></span>
+				<div><h2 data-th-text="#{index.step1.title}"></h2><p data-th-text="#{index.step1.text}"></p></div>
+			</div>
+			<div class="step">
+				<span class="step-icon"><svg data-th-replace="~{fragments/icones :: marteau}"></svg></span>
+				<div><h2 data-th-text="#{index.step2.title}"></h2><p data-th-text="#{index.step2.text}"></p></div>
+			</div>
+			<div class="step">
+				<span class="step-icon"><svg data-th-replace="~{fragments/icones :: carton}"></svg></span>
+				<div><h2 data-th-text="#{index.step3.title}"></h2><p data-th-text="#{index.step3.text}"></p></div>
 			</div>
 		</section>
 	</main>
