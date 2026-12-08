@@ -5,8 +5,11 @@
 	<div class="filters-search">
 		<div class="field">
 			<label for="nom_Article" th:text="#{filter.label}"></label>
-			<input type="text" id="nom_Article" name="nom_Article" th:placeholder="#{searchButton.label}"
-				th:value="${nom_Article}">
+			<div class="input-icon">
+				<svg th:replace="~{fragments/icones :: recherche}"></svg>
+				<input type="text" id="nom_Article" name="nom_Article" th:placeholder="#{searchButton.label}"
+					th:value="${nom_Article}">
+			</div>
 		</div>
 		<div class="field">
 			<label for="dropbox" th:text="#{category.label}"></label>

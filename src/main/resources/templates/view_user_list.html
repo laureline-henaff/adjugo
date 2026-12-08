@@ -33,8 +33,9 @@
 					<td class="cell-check" th:if="${isAdmin}">
 						<input type="checkbox" name="supprimeMultiUtilisateur" data-th-value="${item.noUtilisateur}">
 					</td>
-					<td><strong data-th-text="${item.getPrenom()} + ' ' + ${item.getNom()}"></strong><br>
-						<small class="subtitle" data-th-text="${item.email}"></small></td>
+					<td><span class="cell-user"><span class="initial" data-th-text="${#strings.substring(item.getPrenom(), 0, 1)}"></span>
+						<span><strong data-th-text="${item.getPrenom()} + ' ' + ${item.getNom()}"></strong>
+						<small data-th-text="${item.email}"></small></span></span></td>
 					<td data-th-text="${item.pseudo}"></td>
 					<td>
 						<span class="badge" th:if="${item.isAdministrateur() != 0}" th:text="#{administrator.label}"></span>

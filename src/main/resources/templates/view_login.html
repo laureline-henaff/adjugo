@@ -14,9 +14,9 @@
 			<div class="auth-form">
 				<form data-th-replace="~{fragments/layouts/layout-login :: login-form('Se connecter', '/login')}"></form>
 			</div>
-			<div class="auth-side">
-				<img data-th-src="@{/images/encheres.png}" alt="">
-				<h2 data-th-text="#{nom-application}"></h2>
+			<div class="auth-side" data-th-style="'background-image: url(' + @{/images/connexion-brocante.jpg} + ')'">
+				<span class="brand-mark"><svg data-th-replace="~{fragments/icones :: marteau}"></svg></span>
+				<h2 data-th-text="#{auth.side.title}"></h2>
 				<p data-th-text="#{signUp.text}"></p>
 				<form method="get" action="/users/create">
 					<button type="submit" id="createAccount" class="btn" data-th-text="#{signUpButton.label}"></button>

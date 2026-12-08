@@ -10,25 +10,27 @@
 </head>
 <body>
 <main class="page">
-	<a href="/bid" th:text="'‹ ' + #{listeEncheres.h1}"></a>
-	<div class="alert alert-success" style="margin-top: 1rem;" data-th-if="${Msg_FinVente != null}">
+	<a class="back-link" href="/bid"><svg th:replace="~{fragments/icones :: retour}"></svg><span th:text="#{listeEncheres.h1}"></span></a>
+	<div class="alert alert-success" data-th-if="${Msg_FinVente != null}">
 		<strong data-th-switch="${Type}">
 			<span data-th-case="'W'" data-th-text="#{saleWon.msg}"></span>
 			<span data-th-case="'V'" data-th-text="#{saleWonBy.msg(${winner.pseudo})}"></span>
 			<span data-th-case="*" data-th-text="#{saleOngoing.msg}"></span>
 		</strong>
 	</div>
-	<div class="card" style="margin-top: 1rem;">
+	<div class="card detail-card">
 		<div class="article-detail">
 			<div th:replace="~{fragments/layouts/encheres/layout-infos-article :: photo(${Vente})}"></div>
 			<div>
+				<span class="eyebrow" th:if="${Vente.categorie != null}" th:text="${Vente.categorie.libelle}"></span>
 				<h1 th:text="${Vente.nomArticle}"></h1>
 				<p class="subtitle" th:text="${Vente.description}"></p>
 
-				<div class="highlight" data-th-if="${MOffre != null and winner != null and MOffreUser != null}">
+				<div class="highlight" data-th-if="${MOffre != null and MOffre > 0 and MOffreUser != null}">
 					<div>
-						<div class="label" th:text="#{MOffre.label}"></div>
-						<a data-th-href="@{'/users/detail?id=' + ${winner.noUtilisateur}}" data-th-text="${MOffreUser}"></a>
+						<div class="label" th:text="${#strings.trim(#strings.replace(#messages.msg('MOffre.label'), ':', ''))}"></div>
+						<a data-th-if="${winner != null}" data-th-href="@{'/users/detail?id=' + ${winner.noUtilisateur}}" data-th-text="${MOffreUser}"></a>
+						<span data-th-unless="${winner != null}" data-th-text="${MOffreUser}"></span>
 					</div>
 					<span class="price"><span th:text="${MOffre}"></span><small>pts</small></span>
 				</div>
@@ -36,12 +38,15 @@
 				<dl th:replace="~{fragments/layouts/encheres/layout-infos-article :: infos(${Vente})}"></dl>
 				<dl class="info-list" th:if="${Vente.vendeur != null}">
 					<div class="row">
-						<dt th:text="#{telephone.label}"></dt><dd th:text="${Vente.vendeur.telephone}"></dd>
+						<dt><svg th:replace="~{fragments/icones :: telephone}"></svg>
+							<span th:text="${#strings.trim(#strings.replace(#messages.msg('telephone.label'), ':', ''))}"></span></dt><dd th:text="${Vente.vendeur.telephone}"></dd>
 					</div>
 				</dl>
 
 				<div class="form-footer">
-					<form method="get" action="/bid/Encherisseurs" data-th-if="${isVendeur}">
+					<form method="get" action="/bid/Encherisseurs"
+						data-th-if="${(session.membreEnSession != null and Vente.vendeur != null
+							and Vente.vendeur.noUtilisateur == session.membreEnSession.noUtilisateur)}">
 						<input type="hidden" name="id" data-th-value="${Vente.getNoArticle()}">
 						<button type="submit" class="btn-secondary" th:text="#{viewEncherisseurs.label}"></button>
 					</form>
