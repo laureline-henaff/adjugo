@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.3.13'
+    id 'org.springframework.boot' version '3.4.13'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -26,6 +26,7 @@ dependencies {
     //implementation 'jakarta.validation:jakarta.validation-api:3.0.0'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
+    runtimeOnly "jakarta.xml.bind:jakarta.xml.bind-api:4.0.6"
     runtimeOnly "javax.xml.bind:jaxb-api:2.3.1"
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
