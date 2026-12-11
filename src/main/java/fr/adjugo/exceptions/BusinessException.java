@@ -1,10 +1,12 @@
 package fr.adjugo.exceptions;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BusinessException extends RuntimeException {
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 	// Liste des clefs d'externalisation
 		private List<String> clefsExternalisations;
 

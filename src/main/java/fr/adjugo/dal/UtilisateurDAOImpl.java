@@ -54,9 +54,10 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     @Override
     public CUtilisateur viewAcheteurByArticleID(int id) {
         Logger.log("Trace_INFO.log","viewAcheteurByArticleID : " + id);
-        String sql = "SELECT  UTILISATEURS.* FROM ENCHERES INNER JOIN\n" +
-                "ARTICLES_VENDUS ON ENCHERES.no_article = ARTICLES_VENDUS.no_article INNER JOIN\n" +
-                "UTILISATEURS ON ENCHERES.no_utilisateur = UTILISATEURS.no_utilisateur WHERE ENCHERES.no_article = ? AND prix_vente = montant_enchere";
+        String sql = """
+                SELECT  UTILISATEURS.* FROM ENCHERES INNER JOIN
+                ARTICLES_VENDUS ON ENCHERES.no_article = ARTICLES_VENDUS.no_article INNER JOIN
+                UTILISATEURS ON ENCHERES.no_utilisateur = UTILISATEURS.no_utilisateur WHERE ENCHERES.no_article = ? AND prix_vente = montant_enchere""";
         CUtilisateur users = null;
         users = jdbcTemplate.queryForObject(sql, new Object[]{id}, new UtilisateurRowMapper());
         return users;
@@ -121,12 +122,12 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         DesactiveProfil(ViewProfil(id));
 
         String SelectRowsQuery = "SELECT COUNT(no_article) FROM ARTICLES_VENDUS WHERE no_utilisateur =? ";
-        Integer Nb_RowsUsers = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{id}, Integer.class);
+        Integer Nb_RowsUsers = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,id);
 
         if(Nb_RowsUsers > 0) {
             List<Integer> articleIDs = new ArrayList<>(Nb_RowsUsers);
             String SelectarticleQuery = "SELECT no_article FROM ARTICLES_VENDUS WHERE no_utilisateur =?";
-            articleIDs = jdbcTemplate.queryForList(SelectarticleQuery, new Object[]{id}, Integer.class);
+            articleIDs = jdbcTemplate.queryForList(SelectarticleQuery, Integer.class,id);
 
             for (int i = 0; i < Nb_RowsUsers; i++) {
                 String updateQuery = "UPDATE ARTICLES_VENDUS SET no_utilisateur=10 WHERE no_article = ?";
@@ -165,20 +166,20 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         jdbcTemplate.update(desactivateProfilQuery, utilisateur.getNoUtilisateur());
 
         String SelectRowsQuery = "SELECT COUNT(no_article) FROM ARTICLES_VENDUS WHERE no_utilisateur =? AND etat_article < 2";
-        Integer Nb_RowsUsers = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{utilisateur.getNoUtilisateur()}, Integer.class);
+        Integer Nb_RowsUsers = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,utilisateur.getNoUtilisateur());
 
         if(Nb_RowsUsers > 0) {
             List<Integer> articleIDs = new ArrayList<>(Nb_RowsUsers);
             String SelectarticleQuery = "SELECT no_article FROM ARTICLES_VENDUS WHERE no_utilisateur =? AND etat_article < 2";
-            articleIDs = jdbcTemplate.queryForList(SelectarticleQuery, new Object[]{utilisateur.getNoUtilisateur()}, Integer.class);
+            articleIDs = jdbcTemplate.queryForList(SelectarticleQuery, Integer.class,utilisateur.getNoUtilisateur());
 
             for (int i = 0; i < Nb_RowsUsers; i++) {
                 String SelectRowsEnchereQuery = "SELECT COUNT(no_encheres) FROM ENCHERES WHERE no_article =?";
-                Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsEnchereQuery, new Object[]{articleIDs.get(i)}, Integer.class);
+                Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsEnchereQuery, Integer.class,articleIDs.get(i));
 
                 if(Nb_Rows > 0){
                 String sql = "SELECT no_utilisateur FROM ENCHERES WHERE no_article = ? AND montant_enchere = (SELECT MAX(montant_enchere) FROM ENCHERES  WHERE no_article = ?)";
-                Integer UserOffre = jdbcTemplate.queryForObject(sql, new Object[]{articleIDs.get(i),articleIDs.get(i)}, Integer.class);
+                Integer UserOffre = jdbcTemplate.queryForObject(sql, Integer.class,articleIDs.get(i),articleIDs.get(i));
                     String updatePrevCreditsQuery = "UPDATE UTILISATEURS SET credit=(credit + (SELECT montant_enchere FROM ENCHERES WHERE no_article = ? AND no_utilisateur=? ))  WHERE no_utilisateur=?";
                     jdbcTemplate.update(updatePrevCreditsQuery, articleIDs.get(i), UserOffre, UserOffre);
                 }
@@ -187,9 +188,10 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
             }
         }
 
-        String enchereEnCoursQuery = "SELECT ENCHERES.no_article FROM ENCHERES INNER JOIN ARTICLES_VENDUS ON ENCHERES.no_article = ARTICLES_VENDUS.no_article \n" +
-                "WHERE ENCHERES.no_utilisateur = ? \n" +
-                "GROUP BY ENCHERES.no_article";
+        String enchereEnCoursQuery = """
+                SELECT ENCHERES.no_article FROM ENCHERES INNER JOIN ARTICLES_VENDUS ON ENCHERES.no_article = ARTICLES_VENDUS.no_article\s
+                WHERE ENCHERES.no_utilisateur = ?\s
+                GROUP BY ENCHERES.no_article""";
 
         List<Integer> articlesAEnlever = jdbcTemplate.queryForList(enchereEnCoursQuery, Integer.class, utilisateur.getNoUtilisateur());
 
@@ -209,7 +211,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
                 jdbcTemplate.update(deleteEnchereQuery, utilisateur.getNoUtilisateur(), noArticle);
 
                 String SelectRowsEnchereQuery = "SELECT COUNT(no_encheres) FROM ENCHERES WHERE no_article =?";
-                Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsEnchereQuery, new Object[]{noArticle}, Integer.class);
+                Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsEnchereQuery, Integer.class,noArticle);
 
                 if(Nb_Rows > 0) {
 
@@ -222,7 +224,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
                     Integer UserSecond = jdbcTemplate.queryForObject(UserSecondQuery, Integer.class, noArticle, MontantSecond);
 
                     String sql = "SELECT credit FROM UTILISATEURS WHERE no_utilisateur=?";
-                    Integer credit = jdbcTemplate.queryForObject(sql, new Object[]{UserSecond}, Integer.class);
+                    Integer credit = jdbcTemplate.queryForObject(sql, Integer.class,UserSecond);
 
                     if (credit != null && MontantSecond < credit) {
                         String DesactivateProfilQuery = "UPDATE UTILISATEURS SET credit= credit - ? WHERE no_utilisateur=?";
@@ -296,14 +298,14 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     public boolean checkUser(String mail) {
         Logger.log("Trace_INFO.log","checkUser" + mail);
         String checkUserQuery = "SELECT COUNT(*) FROM UTILISATEURS WHERE email=?";
-        int count = jdbcTemplate.queryForObject(checkUserQuery, new Object[]{mail}, Integer.class);
+        int count = jdbcTemplate.queryForObject(checkUserQuery, Integer.class,mail);
         return count > 0;
     }
 
     @Override
     public boolean checkPassword(String mdp, int id) {
         String mdpBaseQuery = "SELECT mot_de_passe FROM UTILISATEURS WHERE no_utilisateur=?";
-        String mdpBase = jdbcTemplate.queryForObject(mdpBaseQuery, new Object[]{id}, String.class);
+        String mdpBase = jdbcTemplate.queryForObject(mdpBaseQuery, String.class,id);
         mdpBase = mdpBase.replace("{bcrypt}", "");
         return cryptage.checkPassword(mdp, mdpBase);
     }

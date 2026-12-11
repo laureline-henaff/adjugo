@@ -88,8 +88,8 @@ public class CategorieDAOImpl implements CategorieDAO {
     public CCategorie SearchCategorie(int id) {
         Logger.log("Trace_INFO.log","SearchCategorie : "+ id);
         String sql = "SELECT no_categorie, libelle FROM CATEGORIES WHERE no_categorie=?";
-            return jdbcTemplate.queryForObject(sql, new Object[]{id}, (rs, rowNum) ->
-                    new CCategorie(rs.getInt("no_categorie"), rs.getString("libelle")));
+            return jdbcTemplate.queryForObject(sql, (rs, rowNum) ->
+                    new CCategorie(rs.getInt("no_categorie"), rs.getString("libelle")),id);
     }
 
     @Override
