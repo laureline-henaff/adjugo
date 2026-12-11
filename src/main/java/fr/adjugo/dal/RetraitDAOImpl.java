@@ -81,17 +81,18 @@ public class RetraitDAOImpl implements RetraitDAO {
     public CRetrait SearchRetrait(int id) {
         Logger.log("Trace_INFO.log","SearchRetrait : "+ id);
         String sql = "SELECT no_retrait, rue, code_postal, ville FROM RETRAITS WHERE no_retrait = ?";
-        return jdbcTemplate.queryForObject(sql, new Object[]{id}, (rs, rowNum) ->
-                new CRetrait(rs.getInt("no_retrait"), rs.getString("rue"),rs.getInt("code_postal"),rs.getString("ville")));
+        return jdbcTemplate.queryForObject(sql, (rs, rowNum) ->
+                new CRetrait(rs.getInt("no_retrait"), rs.getString("rue"),rs.getInt("code_postal"),rs.getString("ville")),id);
     }
 
     @Override
     public CRetrait SearchRetraitByArticleID(int id) {
         Logger.log("Trace_INFO.log","SearchRetraitByArticleID : "+ id);
-        String sql = "SELECT  RETRAITS.* FROM RETRAITS INNER JOIN\n" +
-                " ARTICLES_VENDUS ON RETRAITS.no_article = ARTICLES_VENDUS.no_article WHERE RETRAITS.no_article = ?";
-        return jdbcTemplate.queryForObject(sql, new Object[]{id}, (rs, rowNum) ->
-                new CRetrait(rs.getInt("no_retrait"), rs.getString("rue"),rs.getInt("code_postal"),rs.getString("ville")));
+        String sql = """
+                SELECT  RETRAITS.* FROM RETRAITS INNER JOIN
+                 ARTICLES_VENDUS ON RETRAITS.no_article = ARTICLES_VENDUS.no_article WHERE RETRAITS.no_article = ?""";
+        return jdbcTemplate.queryForObject(sql, (rs, rowNum) ->
+                new CRetrait(rs.getInt("no_retrait"), rs.getString("rue"),rs.getInt("code_postal"),rs.getString("ville")),id);
 
     }
 }

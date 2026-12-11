@@ -44,7 +44,7 @@ public class EnchereDAOImpl implements EnchereDAO {
 
         if (rowsAffected > 0) {
             String sql = "SELECT MAX(no_article) FROM ARTICLES_VENDUS WHERE nom_article = ?";
-            Integer IdArticle = jdbcTemplate.queryForObject(sql, new Object[]{article.getNomArticle()}, Integer.class);
+            Integer IdArticle = jdbcTemplate.queryForObject(sql, Integer.class,article.getNomArticle());
 
             if(article.getRetrait() == null){
                 String insertRetraitQuery = "INSERT INTO RETRAITS (no_article, rue, code_postal, ville) VALUES (?,?,?,?)";
@@ -73,21 +73,23 @@ public class EnchereDAOImpl implements EnchereDAO {
     @Override
     public CArticleVendu viewArticle(int id) {
         Logger.log("Trace_INFO.log","viewArticle : " + id);
-        String sql = "SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.*\n" +
-                "FROM  ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN\n" +
-                "UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN\n" +
-                "RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article\n" +
-                "WHERE (ARTICLES_VENDUS.no_article = ?)";
+        String sql = """
+                SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.*
+                FROM  ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN
+                UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN
+                RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article
+                WHERE (ARTICLES_VENDUS.no_article = ?)""";
         return jdbcTemplate.queryForObject(sql, new Object[]{id}, new ArticleVenduRowMapper());
     }
 
     @Override
     public List<CArticleVendu> listEncheresDeconnecte() {
         Logger.log("Trace_INFO.log","listEncheresDeconnecte : ");
-        String sql = "SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.* \n" +
-                " FROM  ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN \n" +
-                " UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN \n" +
-                "  RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article WHERE etat_article = 1";
+        String sql = """
+                SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.*\s
+                 FROM  ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN\s
+                 UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN\s
+                  RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article WHERE etat_article = 1""";
         return  jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
     }
@@ -121,10 +123,12 @@ public class EnchereDAOImpl implements EnchereDAO {
             params.add(categorie);
         }
 
-        String sql = "SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.* \n" +
-                "FROM ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN \n" +
-                "UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN \n" +
-                "RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article " ;
+        String sql = """
+                SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.*\s
+                FROM ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN\s
+                UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN\s
+                RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article\s\
+                """ ;
         if(Filter != "WHERE"){
              sql += Filter;
         }
@@ -244,10 +248,12 @@ public class EnchereDAOImpl implements EnchereDAO {
             }
         }
 
-        String sql = "SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.* \n" +
-                "FROM ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN \n" +
-                "UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN \n" +
-                "RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article ";
+        String sql = """
+                SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.*\s
+                FROM ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN\s
+                UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN\s
+                RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article\s\
+                """;
         if(Filter != "WHERE"){
             sql += Filter;
         }
@@ -272,10 +278,11 @@ public class EnchereDAOImpl implements EnchereDAO {
     @Override
     public List<CArticleVendu> listEncheresConnecte() {
         Logger.log("Trace_INFO.log","listEncheresConnecte : ");
-        String sql = "SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.* \n" +
-                "   FROM  ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN \n" +
-                "   UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN \n" +
-                "  RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article";
+        String sql = """
+                SELECT UTILISATEURS.no_utilisateur, CATEGORIES.no_categorie, ARTICLES_VENDUS.*, RETRAITS.*\s
+                   FROM  ARTICLES_VENDUS INNER JOIN CATEGORIES ON ARTICLES_VENDUS.no_categorie = CATEGORIES.no_categorie INNER JOIN\s
+                   UTILISATEURS ON ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur AND ARTICLES_VENDUS.no_utilisateur = UTILISATEURS.no_utilisateur INNER JOIN\s
+                  RETRAITS ON ARTICLES_VENDUS.no_article = RETRAITS.no_article""";
         return  jdbcTemplate.query(sql, new ArticleVenduRowMapper());
     }
 
@@ -309,11 +316,11 @@ public class EnchereDAOImpl implements EnchereDAO {
     public int IsMaxOffre(CEnchere enchere) {
         Logger.log("Trace_INFO.log","IsMaxOffre : " + enchere);
         String SelectRowsQuery = "SELECT COUNT(montant_enchere) FROM ENCHERES WHERE no_article=?";
-        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{enchere.getArticle().getNoArticle()}, Integer.class);
+        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,enchere.getArticle().getNoArticle());
         Integer maxOffre = 0;
         if(Nb_Rows > 0) {
             String sql = "SELECT MAX(montant_enchere) FROM ENCHERES WHERE no_article=?";
-             maxOffre = jdbcTemplate.queryForObject(sql, new Object[]{enchere.getArticle().getNoArticle()}, Integer.class);
+             maxOffre = jdbcTemplate.queryForObject(sql, Integer.class,enchere.getArticle().getNoArticle());
         }
         return maxOffre;
     }
@@ -321,11 +328,11 @@ public class EnchereDAOImpl implements EnchereDAO {
     public int IsUserMaxOffre(CEnchere enchere, int maxOffre) {
         Logger.log("Trace_INFO.log","IsUserMaxOffre : " + enchere);
         String SelectRowsQuery = "SELECT COUNT(no_utilisateur) FROM ENCHERES WHERE no_article=? AND montant_enchere = ?";
-        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{enchere.getArticle().getNoArticle(), maxOffre}, Integer.class);
+        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,enchere.getArticle().getNoArticle(), maxOffre);
         Integer UserOffre = 0;
         if(Nb_Rows > 0) {
             String sql = "SELECT no_utilisateur FROM ENCHERES WHERE no_article=? AND montant_enchere = ?";
-            UserOffre = jdbcTemplate.queryForObject(sql, new Object[]{enchere.getArticle().getNoArticle(), maxOffre}, Integer.class);
+            UserOffre = jdbcTemplate.queryForObject(sql, Integer.class,enchere.getArticle().getNoArticle(), maxOffre);
         }
         return UserOffre;
     }
@@ -334,12 +341,12 @@ public class EnchereDAOImpl implements EnchereDAO {
     public int WinnerOffre(int id) {
         Logger.log("Trace_INFO.log","IsUserMaxOffre : " + id);
         String SelectRowsQuery = "SELECT COUNT(montant_enchere) FROM ENCHERES  WHERE no_article = ?";
-        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{id}, Integer.class);
+        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,id);
         Integer UserOffre = 0;
         if(Nb_Rows > 0) {
             String sql = "SELECT no_utilisateur FROM ENCHERES WHERE no_article = ? AND montant_enchere = (SELECT MAX(montant_enchere) FROM ENCHERES  WHERE no_article = ?)";
 
-            UserOffre = jdbcTemplate.queryForObject(sql, new Object[]{id, id}, Integer.class);
+            UserOffre = jdbcTemplate.queryForObject(sql, Integer.class,id, id);
         }
         return UserOffre;
     }
@@ -347,7 +354,7 @@ public class EnchereDAOImpl implements EnchereDAO {
     public boolean IsPositifCredit(CEnchere enchere) {
         Logger.log("Trace_INFO.log","IsPositifCredit : " + enchere);
         String sql = "SELECT credit FROM UTILISATEURS WHERE no_utilisateur=?";
-        Integer credit = jdbcTemplate.queryForObject(sql, new Object[]{enchere.getUtilisateur().getNoUtilisateur()}, Integer.class);
+        Integer credit = jdbcTemplate.queryForObject(sql, Integer.class,enchere.getUtilisateur().getNoUtilisateur());
 
         if (credit != null && enchere.getMontant_enchere() < credit) {
             return true;
@@ -360,10 +367,10 @@ public class EnchereDAOImpl implements EnchereDAO {
     public boolean IsPositifOffre(CEnchere enchere) {
         Logger.log("Trace_INFO.log","IsPositifOffre : " + enchere);
         String SelectRowsQuery = "SELECT COUNT(montant_enchere) FROM ENCHERES WHERE no_article=?";
-        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{enchere.getArticle().getNoArticle()}, Integer.class);
+        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,enchere.getArticle().getNoArticle());
         if(Nb_Rows > 0) {
             String sql = "SELECT MAX(montant_enchere) FROM ENCHERES WHERE no_article=?";
-            Integer maxOffre = jdbcTemplate.queryForObject(sql, new Object[]{enchere.getArticle().getNoArticle()}, Integer.class);
+            Integer maxOffre = jdbcTemplate.queryForObject(sql, Integer.class,enchere.getArticle().getNoArticle());
 
         if (maxOffre != null && enchere.getMontant_enchere() > maxOffre) {
             return true;
@@ -400,16 +407,16 @@ public class EnchereDAOImpl implements EnchereDAO {
         Logger.log("Trace_INFO.log","CheckSale : " + localDate);
         try{
         String SelectRowsQuery = "SELECT COUNT(no_article) FROM ARTICLES_VENDUS WHERE etat_article = 1 AND date_fin_encheres <= CONVERT(date,?,120)";
-        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{localDate}, Integer.class);
+        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,localDate);
         if(Nb_Rows > 0)
         {
         List<Integer> articleIDs = new ArrayList<>(Nb_Rows);
         String SelectVenteQuery = "SELECT no_article FROM ARTICLES_VENDUS WHERE etat_article = 1 AND date_fin_encheres <= CONVERT(date,?,120)";
-        articleIDs = jdbcTemplate.queryForList(SelectVenteQuery, new Object[]{localDate}, Integer.class);
+        articleIDs = jdbcTemplate.queryForList(SelectVenteQuery, Integer.class,localDate);
 
         for(int i =0 ;i<Nb_Rows;i++){
             String SelectRowsENCHERESQuery = "SELECT COUNT(no_encheres) FROM ENCHERES WHERE no_article = ?";
-            Integer Nb_RowsENCHERES = jdbcTemplate.queryForObject(SelectRowsENCHERESQuery, new Object[]{articleIDs.get(i)}, Integer.class);
+            Integer Nb_RowsENCHERES = jdbcTemplate.queryForObject(SelectRowsENCHERESQuery, Integer.class,articleIDs.get(i));
             if(Nb_RowsENCHERES > 0) {
                 CArticleVendu articleVendu = viewArticle(articleIDs.get(i));
                 articleVendu.setEtatVente(2);
@@ -421,12 +428,12 @@ public class EnchereDAOImpl implements EnchereDAO {
         }
         }
         String SelectRowsNoStartQuery = "SELECT COUNT(no_article) FROM ARTICLES_VENDUS WHERE etat_article = 0 AND date_debut_encheres <= CONVERT(date,?,120)";
-        Integer Nb_RowsNoStart = jdbcTemplate.queryForObject(SelectRowsNoStartQuery, new Object[]{localDate}, Integer.class);
+        Integer Nb_RowsNoStart = jdbcTemplate.queryForObject(SelectRowsNoStartQuery, Integer.class,localDate);
         if(Nb_RowsNoStart > 0)
         {
             List<Integer> articleIDs = new ArrayList<>(Nb_RowsNoStart);
             String SelectVenteQuery = "SELECT no_article FROM ARTICLES_VENDUS WHERE etat_article = 0 AND date_debut_encheres <= CONVERT(date,?,120)";
-            articleIDs = jdbcTemplate.queryForList(SelectVenteQuery, new Object[]{localDate}, Integer.class);
+            articleIDs = jdbcTemplate.queryForList(SelectVenteQuery, Integer.class,localDate);
 
             for(int i =0 ;i<Nb_RowsNoStart;i++){
                 String updateCreditsQuery = "UPDATE ARTICLES_VENDUS SET etat_article= 1 WHERE no_article=?";
@@ -450,9 +457,10 @@ public class EnchereDAOImpl implements EnchereDAO {
     @Override
     public CEnchere afficherDetailEnchere(int enchereId) {
         Logger.log("Trace_INFO.log","afficherDetailEnchere : " + enchereId);
-        String sql = "SELECT  ENCHERES.* FROM ENCHERES INNER JOIN\n" +
-                "ARTICLES_VENDUS ON ENCHERES.no_article = ARTICLES_VENDUS.no_article INNER JOIN\n" +
-                "UTILISATEURS ON ENCHERES.no_utilisateur = UTILISATEURS.no_utilisateur WHERE no_encheres=?";
+        String sql = """
+                SELECT  ENCHERES.* FROM ENCHERES INNER JOIN
+                ARTICLES_VENDUS ON ENCHERES.no_article = ARTICLES_VENDUS.no_article INNER JOIN
+                UTILISATEURS ON ENCHERES.no_utilisateur = UTILISATEURS.no_utilisateur WHERE no_encheres=?""";
         return jdbcTemplate.queryForObject(sql, new Object[]{enchereId}, new EnchereRowMapper());
     }
 
@@ -484,11 +492,11 @@ public class EnchereDAOImpl implements EnchereDAO {
         Logger.log("Trace_INFO.log","IsPossibleModifySale : " + vente);
 
         String SelectRowsQuery = "SELECT COUNT(etat_article) FROM ARTICLES_VENDUS WHERE no_article =? AND date_debut_encheres <= GETDATE()";
-        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, new Object[]{vente.getNoArticle()}, Integer.class);
+        Integer Nb_Rows = jdbcTemplate.queryForObject(SelectRowsQuery, Integer.class,vente.getNoArticle());
 
         if(Nb_Rows > 0) {
             String SelectVenteQuery = "SELECT etat_article FROM ARTICLES_VENDUS WHERE no_article =? AND date_debut_encheres <= GETDATE()";
-            Integer articleEtat = jdbcTemplate.queryForObject(SelectVenteQuery, new Object[]{vente.getNoArticle()}, Integer.class);
+            Integer articleEtat = jdbcTemplate.queryForObject(SelectVenteQuery, Integer.class,vente.getNoArticle());
             if(articleEtat == 0){
                 return true;
             }
@@ -508,7 +516,7 @@ public class EnchereDAOImpl implements EnchereDAO {
     public String SearchPhotoByArticleId(int id) {
         Logger.log("Trace_INFO.log","SearchPhotoByArticleId : " + id);
         String sql = "SELECT photo_url FROM ARTICLES_VENDUS WHERE no_article =?";
-        String photoUrl = jdbcTemplate.queryForObject(sql, new Object[]{id}, String.class);
+        String photoUrl = jdbcTemplate.queryForObject(sql, String.class,id);
         return photoUrl;
     }
 
@@ -516,7 +524,7 @@ public class EnchereDAOImpl implements EnchereDAO {
     public int IsVenteFinish(int id) {
         Logger.log("Trace_INFO.log","IsVenteFinish : " + id);
         String sql = "SELECT etat_article FROM ARTICLES_VENDUS WHERE no_article =?";
-        Integer VenteFinish = jdbcTemplate.queryForObject(sql, new Object[]{id}, Integer.class);
+        Integer VenteFinish = jdbcTemplate.queryForObject(sql, Integer.class,id);
         return VenteFinish;
     }
     @Override
@@ -526,7 +534,7 @@ public class EnchereDAOImpl implements EnchereDAO {
         try{
         if(IsPossibleModifySale(viewArticle(id))) {
             String sql = "SELECT COUNT(no_article) FROM ENCHERES WHERE ENCHERES.no_article =?";
-            Integer nbRows = jdbcTemplate.queryForObject(sql, new Object[]{id}, Integer.class);
+            Integer nbRows = jdbcTemplate.queryForObject(sql, Integer.class,id);
             if(nbRows > 0){
                 String updatePrevCreditsQuery = "UPDATE UTILISATEURS SET credit=(credit + (SELECT montant_enchere FROM ENCHERES WHERE no_article = ? AND no_utilisateur=? ))  WHERE no_utilisateur=?";
                 jdbcTemplate.update(updatePrevCreditsQuery, id, WinnerOffre(id), WinnerOffre(id));
@@ -572,15 +580,16 @@ public class EnchereDAOImpl implements EnchereDAO {
     @Override
     public List<CUtilisateur> voirEncherisseurs(CArticleVendu vente) {
         Logger.log("Trace_INFO.log","voirEncherisseurs : " + vente);
-        String sql = "SELECT        VENDEUR.nom AS Nom_Encherisseur, VENDEUR.prenom AS Prenom_Encherisseur, ENCHERISSEURS.nom AS Nom_Vendeur, ENCHERISSEURS.prenom AS Prénom_Vendeur, ENCHERES.date_enchere, \n" +
-                "                         ENCHERES.montant_enchere, ENCHERES.no_encheres, ARTICLES_VENDUS.no_article, ARTICLES_VENDUS.nom_article, ARTICLES_VENDUS.description, ARTICLES_VENDUS.date_debut_encheres, \n" +
-                "                         ARTICLES_VENDUS.date_fin_encheres, ARTICLES_VENDUS.prix_initial, ARTICLES_VENDUS.prix_vente, ARTICLES_VENDUS.no_utilisateur, ARTICLES_VENDUS.no_categorie, ARTICLES_VENDUS.photo_url, \n" +
-                "                         ARTICLES_VENDUS.etat_article\n" +
-                "FROM            UTILISATEURS AS ENCHERISSEURS INNER JOIN\n" +
-                "                         ARTICLES_VENDUS ON ENCHERISSEURS.no_utilisateur = ARTICLES_VENDUS.no_utilisateur AND ENCHERISSEURS.no_utilisateur = ARTICLES_VENDUS.no_utilisateur RIGHT OUTER JOIN\n" +
-                "                         ENCHERES ON ARTICLES_VENDUS.no_article = ENCHERES.no_article LEFT OUTER JOIN\n" +
-                "                         UTILISATEURS AS VENDEUR ON ENCHERES.no_utilisateur = VENDEUR.no_utilisateur WHERE ARTICLES_VENDUS.no_article=?";
-        return jdbcTemplate.queryForList(sql, new Object[]{vente.getNoArticle()}, CUtilisateur.class);
+        String sql = """
+                SELECT        VENDEUR.nom AS Nom_Encherisseur, VENDEUR.prenom AS Prenom_Encherisseur, ENCHERISSEURS.nom AS Nom_Vendeur, ENCHERISSEURS.prenom AS Prénom_Vendeur, ENCHERES.date_enchere,\s
+                                         ENCHERES.montant_enchere, ENCHERES.no_encheres, ARTICLES_VENDUS.no_article, ARTICLES_VENDUS.nom_article, ARTICLES_VENDUS.description, ARTICLES_VENDUS.date_debut_encheres,\s
+                                         ARTICLES_VENDUS.date_fin_encheres, ARTICLES_VENDUS.prix_initial, ARTICLES_VENDUS.prix_vente, ARTICLES_VENDUS.no_utilisateur, ARTICLES_VENDUS.no_categorie, ARTICLES_VENDUS.photo_url,\s
+                                         ARTICLES_VENDUS.etat_article
+                FROM            UTILISATEURS AS ENCHERISSEURS INNER JOIN
+                                         ARTICLES_VENDUS ON ENCHERISSEURS.no_utilisateur = ARTICLES_VENDUS.no_utilisateur AND ENCHERISSEURS.no_utilisateur = ARTICLES_VENDUS.no_utilisateur RIGHT OUTER JOIN
+                                         ENCHERES ON ARTICLES_VENDUS.no_article = ENCHERES.no_article LEFT OUTER JOIN
+                                         UTILISATEURS AS VENDEUR ON ENCHERES.no_utilisateur = VENDEUR.no_utilisateur WHERE ARTICLES_VENDUS.no_article=?""";
+        return jdbcTemplate.queryForList(sql, CUtilisateur.class,vente.getNoArticle());
     }
 
     public class EnchereRowMapper implements RowMapper<CEnchere> {
