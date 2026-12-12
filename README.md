@@ -29,10 +29,10 @@
 | Élément | Version / détail |
 |---|---|
 | Java | 17 |
-| Spring Boot | 3.2.3 (Web, Thymeleaf, Security, Data JDBC, Validation, DevTools) |
+| Spring Boot | 4.2.0 (Web, Thymeleaf, Security, Data JDBC, Validation, DevTools) |
 | Sécurité | Spring Security, mots de passe hachés en BCrypt, extras Thymeleaf Spring Security 6 |
 | Base de données | Microsoft SQL Server (pilote `mssql-jdbc`) |
-| Build | Gradle 8.6 (wrapper fourni) |
+| Build | Gradle 8.14.9 (wrapper fourni) |
 | Interface | Thymeleaf + une feuille de style unique `static/css/theme.css`, responsive |
 
 ## Démarrage
