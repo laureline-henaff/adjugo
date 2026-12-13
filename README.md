@@ -126,9 +126,22 @@ Les photos de `static/images` sont libres de droits (CC0 ou domaine public). Leu
 | `article-casque.jpg` | Michael Burridge | [wordpress.org](https://wordpress.org/photos/photo/55861f0042/) | CC0 |
 | `article-table-basse.jpg` | Kristin Hardwick | [stocksnap.io](https://stocksnap.io/photo/coffee-table-8JQITZ05LX) | CC0 |
 
+## Bot de migrations
+
+Le workflow **Migrations Java et Spring Boot** propose les deux types de migration. Pour Spring Boot,
+il conserve le passage par chaque version mineure et applique les recettes OpenRewrite disponibles.
+Pour Java, il propose les JDK Temurin LTS dans l’ordre prévu (17 → 21 → 25). Il aligne la toolchain
+Gradle et les prérequis, et met à jour le wrapper Gradle avec la somme de contrôle officielle si le
+JDK cible l’exige.
+
+Le workflow s’exécute chaque lundi. Un lancement manuel permet de choisir Java, Spring Boot ou les
+deux, et d’activer la simulation pour valider un candidat sans ouvrir de PR. Le candidat est compilé et
+testé avant publication. Le bot fusionne une PR validée lorsque GitHub l’autorise et laisse en
+brouillon une migration dont la compilation ou les tests échouent.
+
 ## Limites connues
 
 - Les photos envoyées sont copiées dans `static/images` sur le classpath : elles sont perdues à chaque recompilation et l'envoi échoue si l'application tourne depuis un `.jar`.
 - La modification d'une vente ne met pas à jour l'adresse de retrait en base.
-- Le fichier de test `AdjugoApplicationTests` charge tout le contexte et nécessite donc une base SQL Server accessible.
+- Le test `AdjugoApplicationTests` vérifie le chargement du contexte avec H2 en mémoire. Les parcours propres à SQL Server se vérifient sur une instance SQL Server.
 - Les journaux applicatifs sont écrits dans le dossier `EVENT/` (ignoré par git).
