@@ -576,7 +576,16 @@ jobs:
           branche="migration/java-$CIBLE-${BASE_VALIDEE:0:12}"
           journal="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           gh auth setup-git
-          git push origin "HEAD:refs/heads/$branche"
+          distante="refs/heads/$branche"
+          if git ls-remote --exit-code origin "$distante" > /dev/null; then
+            # Reprend une publication interrompue seulement si le candidat est identique.
+            git fetch --depth=2 origin "$distante"
+            test "$(git rev-parse FETCH_HEAD^)" = "$BASE_VALIDEE"
+            git diff --quiet "$sha" FETCH_HEAD
+            sha=$(git rev-parse FETCH_HEAD)
+          else
+            git push origin "HEAD:$distante"
+          fi
           corps="$RUNNER_TEMP/java-pr.md"
           {
             echo "Aligne la toolchain Gradle et les prérequis du README sur Java $CIBLE LTS."
