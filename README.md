@@ -28,18 +28,18 @@
 
 | Élément | Version / détail |
 |---|---|
-| Java | 21 |
+| Java | 25 |
 | Spring Boot | 4.2.0 (Web, Thymeleaf, Security, Data JDBC, Validation, DevTools) |
 | Sécurité | Spring Security, mots de passe hachés en BCrypt, extras Thymeleaf Spring Security 6 |
 | Base de données | Microsoft SQL Server (pilote `mssql-jdbc`) |
-| Build | Gradle 8.14.9 (wrapper fourni) |
+| Build | Gradle 9.1.0 (wrapper fourni) |
 | Interface | Thymeleaf + une feuille de style unique `static/css/theme.css`, responsive |
 
 ## Démarrage
 
 ### Prérequis
 
-- JDK 21 ou plus récent
+- JDK 25 ou plus récent
 - Une instance SQL Server contenant la base `adjugo` avec les tables `UTILISATEURS`, `ARTICLES_VENDUS`, `ENCHERES`, `CATEGORIES`, `RETRAITS` et les procédures stockées `SelectUserSQLSpringSecurity` et `SelectRoleSQLSpringSecurity` (utilisées par Spring Security pour l'authentification)
 
 > Le script de création de la base n'est pas inclus dans ce dépôt.
